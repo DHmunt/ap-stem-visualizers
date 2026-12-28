@@ -1,0 +1,318 @@
+/* Color code shared by every step on this page: u is amber (area), du is teal (area2), constants are magenta */
+.spot :global(.cu),
+.steps :global(.cu),
+.mirror :global(.cu) {
+  color: var(--t-area);
+}
+.spot :global(.cdu),
+.steps :global(.cdu),
+.mirror :global(.cdu) {
+  color: var(--t-area2);
+}
+.spot :global(.ck),
+.steps :global(.ck) {
+  color: var(--t-negArea);
+}
+
+.instruction {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Spot the u */
+.spot {
+  display: grid;
+  gap: 14px;
+}
+.spotHead {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.counter {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.bigMath {
+  font-size: 1.75rem;
+  padding: 18px 8px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--plot);
+  overflow-x: auto;
+  text-align: center;
+}
+.pickable {
+  cursor: pointer;
+  border-radius: 3px;
+  outline: 1px dashed color-mix(in srgb, var(--ink) 40%, transparent);
+  outline-offset: 3px;
+  transition: background-color 150ms, outline-color 150ms;
+}
+.pickable:hover {
+  background: var(--wash);
+  outline-color: var(--ink);
+}
+.pickedYes {
+  background: color-mix(in srgb, var(--c-area) 16%, transparent);
+  outline: 2px solid var(--c-area);
+  color: var(--t-area);
+}
+.pickedNo {
+  background: color-mix(in srgb, var(--c-velocity) 14%, transparent);
+  outline: 2px solid var(--c-velocity);
+}
+.optionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.optionBtn {
+  font: inherit;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.optionBtn:hover {
+  border-color: var(--ink);
+}
+.btnYes {
+  border-color: var(--c-area);
+  box-shadow: inset 0 0 0 1px var(--c-area);
+}
+.btnNo {
+  border-color: var(--c-velocity);
+}
+.verdict {
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-left-width: 3px;
+  background: var(--paper);
+  animation: rise 240ms ease-out;
+}
+.verdictYes {
+  border-left-color: var(--c-area);
+}
+.verdictNo {
+  border-left-color: var(--c-velocity);
+}
+.verdict p {
+  margin: 0 0 6px;
+}
+.verdictTitle {
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+.chain {
+  display: grid;
+  gap: 2px;
+  font-size: 1.08rem;
+  overflow-x: auto;
+}
+.chainLine {
+  opacity: 0;
+  animation: rise 280ms ease-out forwards;
+}
+:root[data-motion='reduce'] .chainLine {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chainLine {
+    opacity: 1;
+  }
+}
+.chainLine :global(.katex-display) {
+  margin: 0.35em 0;
+}
+
+/* Navigation */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.navBtn,
+.navBtnMain {
+  font: inherit;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.navBtn:hover {
+  border-color: var(--ink);
+}
+.navBtnMain {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+.navBtn:disabled,
+.navBtnMain:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Step by step */
+.steps {
+  display: grid;
+  gap: 14px;
+}
+.mirror {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  overflow-x: auto;
+}
+.mirror > div {
+  display: grid;
+  gap: 4px;
+}
+.mirrorLabel {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--muted);
+}
+.mirrorArrow {
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  .mirror {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mirrorArrow {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+}
+.stepList {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 0 28px;
+  display: grid;
+  gap: 8px;
+  background: linear-gradient(var(--rule), var(--rule)) 11px 0 / 1px 100% no-repeat;
+  max-height: 460px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+.step {
+  position: relative;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  opacity: 0.55;
+  animation: slide 260ms ease-out;
+}
+.step::before {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: 18px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1.5px solid var(--muted);
+}
+.stepNow {
+  opacity: 1;
+  border-color: var(--rule);
+  background: var(--paper);
+}
+.stepNow::before {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.stepTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.stepNum {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.stepMath {
+  font-size: 1.12rem;
+  overflow-x: auto;
+}
+.stepMath :global(.katex-display) {
+  margin: 0.4em 0;
+}
+.stepSay {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  font-size: 0.88rem;
+}
+.keyU,
+.keyDu,
+.keyK {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.keyU::before,
+.keyDu::before,
+.keyK::before {
+  content: '';
+  width: 18px;
+  height: 3px;
+}
+.keyU::before {
+  background: var(--c-area);
+}
+.keyDu::before {
+  background: var(--c-area2);
+}
+.keyK::before {
+  background: var(--c-negArea);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateY(4px);
+  }
+  to {
+    transform: none;
+  }
+}
