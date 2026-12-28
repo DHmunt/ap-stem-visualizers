@@ -1,0 +1,57 @@
+.form {
+  flex: 1 1 100%;
+}
+.label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.prefix {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: 1.091rem;
+}
+.input {
+  flex: 1 1 180px;
+  font: inherit;
+  font-size: 0.97rem;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+}
+.input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.button {
+  font: inherit;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  border-color: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hint,
+.error {
+  margin: 6px 0 0;
+  font-size: 0.848rem;
+}
+.hint {
+  color: var(--muted);
+}
+.error {
+  color: var(--danger);
+  font-weight: 600;
+}

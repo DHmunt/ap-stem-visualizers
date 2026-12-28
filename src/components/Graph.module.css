@@ -1,0 +1,8 @@
+.graph {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--plot);
+  /* Let page scroll work on touch screens except while dragging a point. */
+  touch-action: pan-y;
+}

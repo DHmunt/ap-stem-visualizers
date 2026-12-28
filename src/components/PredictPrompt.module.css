@@ -1,0 +1,85 @@
+.box {
+  display: grid;
+  gap: 12px;
+}
+.question {
+  margin: 0;
+}
+.options {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.option input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+.chosen {
+  border-color: var(--ink);
+  background: var(--wash);
+}
+.options:disabled .option {
+  cursor: default;
+}
+.primary,
+.secondary {
+  font: inherit;
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: transparent;
+  font-weight: 600;
+}
+.primary:disabled {
+  background: var(--paper);
+  color: var(--muted);
+  border-color: var(--rule);
+  cursor: not-allowed;
+}
+.secondary {
+  background: var(--paper);
+  color: var(--ink);
+}
+.result {
+  border-left: 3px solid var(--ink);
+  padding-left: 14px;
+}
+.result p {
+  margin: 0 0 8px;
+}
+.verdict {
+  font-weight: 600;
+}
+.hint {
+  color: var(--muted);
+}
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

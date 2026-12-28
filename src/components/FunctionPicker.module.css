@@ -1,0 +1,46 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.label {
+  font-weight: 600;
+}
+.select,
+.button {
+  font: inherit;
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.select {
+  flex: 0 1 auto;
+  max-width: 100%;
+  padding: 0 10px;
+}
+.button {
+  padding: 0 16px;
+  border-color: var(--rule);
+}
+.button:hover {
+  background: var(--wash);
+}
+.toggle {
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.panel {
+  flex: 1 1 100%;
+}
