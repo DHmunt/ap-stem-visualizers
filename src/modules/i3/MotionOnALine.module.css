@@ -1,0 +1,20 @@
+.panelLabel {
+  font-family: var(--title);
+  font-size: 0.909rem;
+  font-weight: 600;
+  margin-bottom: -6px;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ink);
+}
