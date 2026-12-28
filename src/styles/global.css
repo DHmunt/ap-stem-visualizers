@@ -1,0 +1,111 @@
+/*
+  VOICE   Patient and plain, like a good teacher at the board: short sentences, the picture does the explaining.
+  IDEA    A plate from a calculus textbook, printed at night: exact figures, hairline rules, numbered topics,
+          theorem-style notes. Nothing glows; the math is the only color on the page.
+  PICTURE The home page opens on a map of the course: three tracks, thirteen numbered stations, and the links
+          between them. Each topic page is one plate: the figure you work, and the notes beside it.
+  COLOUR  Night #0F1217 with ink #E8E6E1 (paper #FFFFFF with ink #10131A in light mode). Chrome is ink only.
+          One color per math role: f, rate, area, negative area, position, velocity, acceleration, second curve,
+          second area. Values live in theme.ts and swap with the theme.
+  TYPE    STIX Two Text, the face math journals are set in, for everything; KaTeX for formulas.
+          Tabular figures for every number that changes.
+  LAYOUT  Figure left and wide, notes right; one column below 1000px. 4px corners, 1px rules.
+*/
+
+:root {
+  color-scheme: dark;
+  --serif: 'STIX Two Text', 'STIX Two', 'Times New Roman', Georgia, serif;
+  --title: var(--serif);
+  --body: var(--serif);
+  /* Numbers stay in the text face, with tabular figures, so they sit in the same line as the words. */
+  --mono: var(--serif);
+  --radius: 4px;
+  font-size: 16.5px;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--paper, #0f1217);
+  scroll-padding-top: 64px;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink, #e8e6e1);
+  background: var(--paper, #0f1217);
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-x: clip;
+  font-variant-numeric: lining-nums;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+::selection {
+  background: color-mix(in srgb, var(--c-f) 35%, transparent);
+}
+
+/* Animation off when the device or the settings ask for it */
+:root[data-motion='reduce'] *,
+:root[data-motion='reduce'] *::before,
+:root[data-motion='reduce'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Mafs: a printed figure. Plain background, thin grid, text-face tick labels with a halo. */
+.MafsView {
+  --mafs-bg: var(--plot);
+  --mafs-fg: var(--ink);
+  --mafs-origin-color: color-mix(in srgb, var(--ink) 55%, transparent);
+  --mafs-line-color: color-mix(in srgb, var(--ink) 11%, transparent);
+  --grid-line-subdivision-color: color-mix(in srgb, var(--ink) 5%, transparent);
+  font-family: var(--serif);
+}
+.MafsView text {
+  paint-order: stroke;
+  stroke: var(--plot);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.katex {
+  color: inherit;
+  font-size: 1.1em;
+}
