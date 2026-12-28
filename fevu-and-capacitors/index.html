@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FEVU and Capacitors</title>
+<!--PWA-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: a calm, exact physics plate for an AP Physics C: E&M student
+   IDEA a scientific plate come to life: 3D figures whose labels sit on the parts they describe, red for +, blue for −
+   PICTURE a 3D potential landscape (height = V, slope = E) wired to the FEVU square; then 3D charge, capacitor and Gauss scenes
+   COLOUR white ground, ink #10131a, carmine #c1121f for +, prussian #0b4f8a for −; night #0f1217
+   TYPE Literata 600 display + Literata text
+   LAYOUT laptop: scene left, square and explanation right; phone: title, scene, square, controls, all stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8e6e1);--mut:light-dark(#545b68,#a3a9b3);--rule:light-dark(#d8dbe1,#2b313a);--pan:light-dark(#f3f4f6,#161b22);--pos:light-dark(#c1121f,#ff6b72);--neg:light-dark(#0b4f8a,#6db3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(16.5px*var(--ts,1))/1.55 Literata,Georgia,"Times New Roman",serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:calc((clamp(34px,5vw,52px))*var(--ts,1))}h2{font-size:calc((clamp(26px,3.4vw,36px))*var(--ts,1))}h3{font-size:calc((19px)*var(--ts,1));letter-spacing:-.01em;line-height:1.2}
+p{margin:0 0 .8em;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--pan);--halo:var(--pan)}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg{fill:var(--ink);font-size:14px}svg text{paint-order:stroke;stroke:var(--halo,var(--bg));stroke-width:4px;stroke-linejoin:round}svg text.ns{stroke:none}
+.stage{position:relative;background:var(--bg);border:1px solid var(--rule);overflow:hidden;--halo:var(--bg)}.stage canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.ldr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.ldr line{stroke:var(--ink);stroke-width:1}.ldr circle{fill:var(--ink)}
+.lay{position:absolute;inset:0;pointer-events:none}
+.lbl{animation:lblin .35s ease-out}@keyframes lblin{from{opacity:0}}.lbl.pl{font-size:calc((15px)*var(--ts,1));max-width:260px;border-width:1.5px}
+.zc{position:absolute;right:10px;bottom:10px;display:flex;z-index:2}.zc button{min-width:40px;min-height:40px;padding:0 10px;font:inherit;font-size:calc((15px)*var(--ts,1));background:var(--bg);color:var(--ink);border:1px solid var(--rule);cursor:pointer}.zc button+button{margin-left:-1px}.zc button:hover{border-color:var(--ink)}
+.key3{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:calc((14px)*var(--ts,1));color:var(--mut);margin-top:8px}.key3 span{white-space:nowrap}.sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}.sw.p{background:var(--pos)}.sw.n{background:var(--neg)}.ln{display:inline-block;width:18px;border-top:1.5px solid var(--mut);margin-right:6px;vertical-align:4px}.ln.d{border-top-style:dashed}.ln.k{border-top:3px solid var(--ink)}
+.lbl{position:absolute;left:0;top:0;max-width:220px;font-size:calc((13.5px)*var(--ts,1));line-height:1.33;padding:5px 8px;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--rule);border-radius:4px;color:var(--ink)}.lbl.k{border-color:var(--ink)}.lbl.p{border-color:var(--pos)}.lbl.n{border-color:var(--neg)}.lbl.s{max-width:180px;font-size:calc((13px)*var(--ts,1));padding:3px 7px}.lbl.big{border-width:1.5px;max-width:250px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 12px}.ctl label{font-size:calc((15px)*var(--ts,1))}.ctl output{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.ctl input{grid-column:1/-1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--rule)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--rule)}input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}input:disabled{opacity:.35;cursor:not-allowed}
+:focus-visible{outline:2.5px solid var(--pos);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;margin:0 0 12px}.seg button,.btn{min-height:44px;padding:8px 14px;font:inherit;font-size:calc((15px)*var(--ts,1));color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);cursor:pointer}.seg button+button{margin-left:-1.5px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:calc((15px)*var(--ts,1))}th{text-align:left;font-weight:600;border-bottom:1.5px solid var(--ink);padding:8px 12px 6px 0;vertical-align:bottom}td{border-bottom:1px solid var(--rule);padding:8px 12px 8px 0;vertical-align:top}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}.cap{font-size:calc((15px)*var(--ts,1));color:var(--mut)}.cap i,.cap b{color:var(--ink)}.beq{font-size:calc((clamp(19px,2.2vw,22px))*var(--ts,1));margin:4px 0 12px;line-height:1.5}.no3d{position:absolute;inset:auto 16px 16px;margin:0;font-size:calc((15px)*var(--ts,1));color:var(--mut)}
+@media(max-width:600px){table{font-size:calc((13.5px)*var(--ts,1))}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut);white-space:normal}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.rm *,.rm *::before,.rm *::after{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10Z" fill="var(--ink)"/></marker>
+<marker id="mpos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10Z" fill="var(--pos)"/></marker>
+<marker id="mneg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10Z" fill="var(--neg)"/></marker>
+<marker id="mmut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10Z" fill="var(--mut)"/></marker>
+</defs></svg>
+
+<style>
+.nav{border-block:1px solid var(--rule);background:var(--bg)}
+.nvi{display:flex;align-items:center;gap:8px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.nav .scroll{flex:1;display:flex}
+.setb{flex:none;display:flex;align-items:center;gap:7px;min-height:40px;padding:6px 12px;font:inherit;font-size:calc((15px)*var(--ts,1));color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);cursor:pointer}.setb[aria-expanded=true]{background:var(--ink);color:var(--bg)}.setb svg{width:16px;height:16px}
+.setp{position:fixed;z-index:30;top:58px;right:max(12px,calc((100vw - 1240px)/2 + 5vw));width:min(390px,calc(100vw - 24px));max-height:calc(100vh - 74px);overflow:auto;background:var(--bg);border:1.5px solid var(--ink);padding:14px 16px 12px;box-shadow:0 4px 16px rgb(0 0 0/.14)}
+.setp h3{margin:0 0 10px}.srow{margin-bottom:11px}.srow>span{display:block;font-size:calc((14px)*var(--ts,1));color:var(--mut);margin-bottom:4px}.setp .seg{margin:0}.setp .seg button{min-height:40px;padding:6px 11px;font-size:calc((14.5px)*var(--ts,1))}.setp .btns{margin:12px 0 4px}.setp .cap{font-size:calc((14px)*var(--ts,1));margin:6px 0 0}
+@media(max-width:899px){.setp{top:10px}}
+.nav a{flex:none;display:flex;align-items:center;min-height:46px;padding:0 11px;color:var(--ink);text-decoration:none;font-size:calc((15px)*var(--ts,1))}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.lede{font-size:calc((18px)*var(--ts,1));max-width:66ch}
+.hg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(18px,2.6vw,36px);margin-top:18px}
+.sth{min-height:600px}
+.scap{position:absolute;left:12px;top:10px;right:12px;font-size:calc((14px)*var(--ts,1));color:var(--mut);pointer-events:none}.scap b{color:var(--ink)}
+.sv{position:absolute;left:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:0}.sv button{min-height:40px;padding:6px 11px;font:inherit;font-size:calc((14px)*var(--ts,1));background:var(--bg);color:var(--ink);border:1px solid var(--rule);cursor:pointer}.sv button+button{margin-left:-1px}.sv button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.ebox{position:absolute;right:10px;top:40px;width:min(250px,calc(100% - 20px));background:var(--bg);border:1px solid var(--ink);padding:8px 10px;font-size:calc((13.5px)*var(--ts,1))}
+.ebox .er{display:grid;grid-template-columns:3.4em minmax(0,1fr) 5.6em;align-items:center;gap:6px;margin:3px 0}.ebox .bar{position:relative;height:10px;background:var(--pan);border-left:0}.ebox .bar::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--mut)}.ebox .bar i{position:absolute;left:50%;top:0;height:100%}.ebox b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ebox p{margin:4px 0 0;color:var(--mut)}
+.sq{display:grid;grid-template-columns:minmax(0,1fr) minmax(58px,auto) minmax(0,1fr)}
+.ch{font-size:calc((13.5px)*var(--ts,1));color:var(--mut);padding:0 2px 6px;line-height:1.25;align-self:end}
+.node{border:1.5px solid var(--ink);padding:9px 11px;background:var(--bg);display:grid;gap:1px;transition:box-shadow .2s,border-color .2s}
+.node.on{border-color:var(--pos);box-shadow:inset 0 0 0 1.5px var(--pos)}
+.node .top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.sym{font-size:calc((clamp(34px,4.4vw,46px))*var(--ts,1));font-style:italic;font-weight:600;line-height:1}
+.tag{font-size:calc((13px)*var(--ts,1));border:1px solid var(--rule);padding:0 7px;border-radius:99px;color:var(--mut)}
+.nm{font-weight:600;font-size:calc((15.5px)*var(--ts,1));line-height:1.25}.nv{font-size:calc((15.5px)*var(--ts,1));font-variant-numeric:tabular-nums;white-space:nowrap}
+.ed{appearance:none;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;min-height:44px;border-radius:6px}
+.ed:hover{background:var(--pan)}.ed[aria-pressed=true]{color:var(--pos)}.ed .ar{font-size:calc((24px)*var(--ts,1));line-height:.9}.ed .op{font-size:calc((13.5px)*var(--ts,1));white-space:nowrap}
+.ed.v{flex-direction:row;gap:16px;padding:6px 4px}.vc{display:flex;flex-direction:column;align-items:center}
+.lens{border-top:2px solid var(--ink);padding-top:12px;margin-top:16px}.lens p{font-size:calc((15.5px)*var(--ts,1))}
+.hint{font-size:calc((14.5px)*var(--ts,1));color:var(--mut);margin-top:10px}
+@media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}.sth{min-height:0;height:min(112vw,540px)}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="nvi"><div class="scroll"><a href="#watch">Watch</a><a href="#landscape">The landscape</a><a href="#space">Charge in 3D</a><a href="#rules">Rules</a><a href="#capacitor">Capacitor</a><a href="#gauss">Gauss and C</a><a href="#combos">Series and parallel</a><a href="#rc">RC circuits</a><a href="#check">Check yourself</a></div><button class="setb" id="setBtn" aria-expanded="false" aria-controls="setP"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 4h14M1 12h14" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="5" cy="4" r="2.2" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/><circle cx="11" cy="12" r="2.2" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/></svg>Settings</button></div></nav>
+<div class="setp" id="setP" role="dialog" aria-label="Display settings" hidden><h3>Display settings</h3><div id="setRows"></div><div class="btns"><button class="btn" id="setReset">Reset to defaults</button><button class="btn" id="setDone">Done</button><button class="btn" id="instB" hidden>Install as an app</button></div><p class="cap">Saved on this device. Labels "Key only" hides the extra notes in the diagrams; "Battery saver" draws the 3D scenes at lower resolution.</p><p class="cap" id="instH" hidden>To install: in Chrome or Edge use the install icon in the address bar; on iPhone or iPad tap Share, then Add to Home Screen; in Safari on a Mac, choose File, then Add to Dock.</p></div>
+
+<style>
+.pst{aspect-ratio:16/9;min-height:360px;max-height:calc(100svh - 190px)}
+.pchap{position:absolute;left:14px;top:12px;font-size:calc((15px)*var(--ts,1));font-weight:600;pointer-events:none;max-width:calc(100% - 150px)}
+.pmini{position:absolute;right:12px;top:12px;width:112px;height:112px;pointer-events:none}
+.pread{position:absolute;right:12px;top:12px;width:min(270px,calc(100% - 24px));background:var(--bg);border:1px solid var(--ink);padding:8px 10px;font-size:calc((14.5px)*var(--ts,1))}
+.pread div{display:grid;grid-template-columns:minmax(0,1fr) auto 4.4em;gap:8px;align-items:baseline;padding:1px 0;color:var(--mut)}.pread b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}.pread em{font-style:normal;text-align:right;white-space:nowrap}.pread .chg{color:var(--ink)}.pread .chg em{color:var(--pos);font-weight:600}
+.ebox.pe{top:44px;left:12px;right:auto}
+.psub{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);width:min(780px,calc(100% - 24px));background:color-mix(in srgb,var(--bg) 93%,transparent);border:1px solid var(--rule);padding:10px 16px 12px;text-align:center;pointer-events:none}
+.psub.in{animation:subin .45s ease-out}@keyframes subin{from{opacity:0;transform:translate(-50%,8px)}}
+.peq{font-size:calc((22px)*var(--ts,1));font-weight:600;margin-bottom:2px}.peq:empty{display:none}.ptx{font-size:calc((18px)*var(--ts,1));line-height:1.4}
+.pfree{position:absolute;left:50%;top:44px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:5px 12px;font-size:calc((14px)*var(--ts,1));pointer-events:none;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+.pbig{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center;z-index:3}.pbig svg{width:34px;height:34px;fill:currentColor;margin-left:5px}
+.pbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pbtn{min-width:44px;min-height:44px;display:grid;place-items:center;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;padding:0 10px;font:inherit;font-size:calc((15px)*var(--ts,1))}.pbtn svg{width:18px;height:18px;fill:currentColor}
+.ptrack{flex:1 1 240px;position:relative;height:44px;cursor:pointer;touch-action:none}
+.psegs{position:absolute;left:0;right:0;top:18px;height:8px;display:flex;gap:3px}.psegs i{display:block;height:100%;background:var(--rule);position:relative;overflow:hidden}.psegs i b{position:absolute;left:0;top:0;bottom:0;background:var(--pos)}
+.pknob{position:absolute;top:13px;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink);transform:translateX(-50%);pointer-events:none}
+.ptime{font-variant-numeric:tabular-nums;font-size:calc((15px)*var(--ts,1));min-width:7em;text-align:center}
+.pbar .seg{margin:0}.pbar .seg button{min-height:44px;padding:6px 10px}
+.pchs{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}.pchs button{width:100%;min-height:44px;text-align:left;padding:7px 10px;font:inherit;font-size:calc((14.5px)*var(--ts,1));background:var(--bg);color:var(--ink);border:1px solid var(--rule);cursor:pointer}.pchs button[aria-current=true]{border:1.5px solid var(--pos);font-weight:600}
+.phint{font-size:calc((14.5px)*var(--ts,1));color:var(--mut);margin:10px 0 0}
+@media(max-width:700px){.pst{aspect-ratio:auto;height:min(132vw,660px);min-height:0}.pmini{width:84px;height:84px}.pread{font-size:calc((13.5px)*var(--ts,1));width:min(230px,calc(100% - 24px))}.ptx{font-size:calc((16px)*var(--ts,1))}.peq{font-size:calc((19px)*var(--ts,1))}}
+</style>
+<section class="band alt" id="watch"><div class="wrap">
+  <h1>FEVU and capacitors</h1>
+  <p class="lede">Start with the guided lesson. It plays by itself, one idea at a time, but it is a live 3D model: drag to look around and zoom in or out at any moment, and the lesson pauses while you explore. Then scroll down to try each part yourself.</p>
+  <div class="player" id="player">
+    <div class="stage pst" id="stP" role="img" aria-label="Guided 3D lesson on field, potential and capacitors">
+      <div class="pchap" id="pChap"></div>
+      <svg class="pmini" id="pMini" viewBox="0 0 132 132" aria-hidden="true"></svg>
+      <div class="pread" id="pRead" hidden></div>
+      <div class="ebox pe" id="pE" hidden></div>
+      <div class="pfree" id="pFree" hidden>Exploring: press Play or Reset to rejoin the lesson</div>
+      <div class="psub" id="pSub" aria-live="polite"><div class="peq" id="pEq"></div><div class="ptx" id="pTx"></div></div>
+      <button class="pbig" id="pBig" aria-label="Play the lesson"><svg viewBox="0 0 40 40"><path d="M12 8 L32 20 L12 32Z"/></svg></button>
+    </div>
+    <div class="key3" id="pKey"></div>
+    <div class="pbar">
+      <button class="pbtn" id="pPlay" aria-label="Play"></button>
+      <button class="pbtn" id="pPrev" aria-label="Previous part"><svg viewBox="0 0 20 20"><path d="M4 4h2.5v12H4zM17 4v12L7.5 10z"/></svg></button>
+      <button class="pbtn" id="pNext" aria-label="Next part"><svg viewBox="0 0 20 20"><path d="M13.5 4H16v12h-2.5zM3 4v12l9.5-6z"/></svg></button>
+      <div class="ptrack" id="pTrack" role="slider" tabindex="0" aria-label="Lesson position" aria-valuemin="0" aria-valuenow="0"><div class="psegs" id="pSegs"></div><div class="pknob" id="pKnob"></div></div>
+      <span class="ptime" id="pTime"></span>
+      <div class="seg" role="group" aria-label="Speed" id="pSpd"><button data-s="0.75" aria-pressed="false">0.75×</button><button data-s="1" aria-pressed="true">1×</button><button data-s="1.5" aria-pressed="false">1.5×</button></div>
+      <button class="pbtn" id="pTry">Try it yourself</button>
+    </div>
+    <p class="phint">Drag to turn the model. Pinch, Ctrl + scroll, or the + and − buttons zoom. Reset puts you back on the lesson's view.</p>
+    <ol class="pchs" id="pChs"></ol>
+  </div>
+</div></section>
+<header class="band" id="landscape"><div class="wrap">
+  <h2>Explore the landscape yourself</h2>
+  <p class="lede">The surface height is <i>V</i>; its downhill slope is <i>E</i>. Click an arrow of the square to change what the picture shows, drag the ball, and flip its sign.</p>
+  <div class="hg">
+    <div class="stage sth" id="stH" role="img" aria-label="3D landscape of electric potential with a test charge">
+      <div class="scap" id="hcap"></div>
+      <div class="ebox" id="hE" hidden></div>
+      <div class="sv" role="group" aria-label="Camera"><button data-v="tilt" aria-pressed="true">Tilted</button><button data-v="top" aria-pressed="false">From above</button><button data-v="side" aria-pressed="false">Side</button></div>
+    </div>
+    <div>
+      <div class="sq" id="sq">
+        <div class="ch" style="grid-area:1/1">Needs a test charge <i>q</i></div>
+        <div class="ch" style="grid-area:1/3">The source alone: a property of space</div>
+        <div class="node" id="nF" style="grid-area:2/1"><div class="top"><span class="sym">F</span><span class="tag">vector</span></div><div class="nm">Force on q</div><div class="nv" id="hvF"></div></div>
+        <button class="ed" data-e="FE" style="grid-area:2/2" aria-pressed="false" aria-label="Force and field"><span class="op">÷ <i>q</i></span><span class="ar">⟶</span><span class="ar">⟵</span><span class="op">× <i>q</i></span></button>
+        <div class="node" id="nE" style="grid-area:2/3"><div class="top"><span class="sym">E</span><span class="tag">vector</span></div><div class="nm">Field</div><div class="nv" id="hvE"></div></div>
+        <button class="ed v" data-e="FU" style="grid-area:3/1" aria-pressed="false" aria-label="Force and potential energy"><span class="vc"><span class="ar">↓</span><span class="op">−∫ d<i>s</i></span></span><span class="vc"><span class="ar">↑</span><span class="op">−d/d<i>s</i></span></span></button>
+        <div style="grid-area:3/2"></div>
+        <button class="ed v" data-e="EV" style="grid-area:3/3" aria-pressed="false" aria-label="Field and potential"><span class="vc"><span class="ar">↓</span><span class="op">−∫ d<i>s</i></span></span><span class="vc"><span class="ar">↑</span><span class="op">−d/d<i>s</i></span></span></button>
+        <div class="node" id="nU" style="grid-area:4/1"><div class="top"><span class="sym">U</span><span class="tag">scalar</span></div><div class="nm">Potential energy</div><div class="nv" id="hvU"></div></div>
+        <button class="ed" data-e="UV" style="grid-area:4/2" aria-pressed="false" aria-label="Potential energy and potential"><span class="op">÷ <i>q</i></span><span class="ar">⟶</span><span class="ar">⟵</span><span class="op">× <i>q</i></span></button>
+        <div class="node" id="nV" style="grid-area:4/3"><div class="top"><span class="sym">V</span><span class="tag">scalar</span></div><div class="nm">Potential</div><div class="nv" id="hvV"></div></div>
+      </div>
+      <div class="lens" id="lens" aria-live="polite"></div>
+      <div class="seg" role="group" aria-label="Source charges" id="hcfg"><button data-c="plus" aria-pressed="true">+Q</button><button data-c="minus" aria-pressed="false">−Q</button><button data-c="dipole" aria-pressed="false">Dipole</button><button data-c="pair" aria-pressed="false">Two +Q</button></div>
+      <div class="seg" role="group" aria-label="Test charge" id="hq"><button data-q="1" aria-pressed="true">Test charge +q</button><button data-q="-1" aria-pressed="false">−q</button></div>
+      <div class="btns"><button class="btn" id="hrel">Release q</button><button class="btn" id="hres">Put q back</button></div>
+    </div>
+  </div>
+  <div class="key3"><span><i class="sw p"></i>positive</span><span><i class="sw n"></i>negative</span><span>height = <b>V</b> (or <b>U</b>)</span><span><i class="ln"></i>rings = equipotentials</span><span>small arrows = <b>E</b> (or <b>F</b>)</span><span>thin arrow on q = <b>E</b>, thick = <b>F</b></span></div>
+  <p class="hint">Drag the picture to turn it. Pinch, Ctrl + scroll, or + and − zoom. Drag the ball, or tap anywhere on the surface, to move <i>q</i>. Values use ±2.0 μC source charges, a ±1.0 μC test charge, and a map 80 cm across.</p>
+</div></header>
+
+<style>
+.spg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;margin-top:18px}
+.sts{min-height:520px}
+.quad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:8px}
+.cell{background:var(--bg);padding:10px 12px;display:grid;gap:2px;align-content:start}
+.cell .k{font-size:calc((14px)*var(--ts,1));color:var(--mut)}.cell .bv{font-size:calc((clamp(19px,2.2vw,23px))*var(--ts,1));font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.cell .w{font-size:calc((13.5px)*var(--ts,1));overflow-wrap:anywhere}
+.spg2{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;margin-top:34px;align-items:start}
+.gr{min-height:430px}
+@media(max-width:900px){.spg,.spg2{grid-template-columns:minmax(0,1fr)}.sts{min-height:0;height:min(104vw,480px)}}
+</style>
+<section class="band alt" id="space"><div class="wrap">
+  <h2>One charge in real 3D space</h2>
+  <p>The landscape above is a slice. In real space, equipotentials around a point charge are nested spheres, and field lines shoot straight out through them. Every label below is live: move <i>q</i> and watch which sphere it sits on.</p>
+  <div class="spg">
+    <div><div class="stage sts" id="stS" role="img" aria-label="Point charge with 3D field lines and equipotential spheres"></div><div class="key3"><span><i class="sw p"></i>positive</span><span><i class="sw n"></i>negative</span><span><i class="ln"></i>grey lines = field lines</span><span>faint shells = equipotential spheres</span><span>darker shell = the one q sits on</span><span>thin arrow = <b>E</b>, thick = <b>F</b></span></div></div>
+    <div>
+      <div class="ctl"><label for="eQ">Source charge <i>Q</i></label><output id="oQ"></output><input type="range" id="eQ" min="-5" max="5" step="0.5" value="2"></div>
+      <div class="ctl"><label for="eq">Test charge <i>q</i></label><output id="oq"></output><input type="range" id="eq" min="-5" max="5" step="0.5" value="1"></div>
+      <div class="ctl"><label for="er">Distance <i>r</i></label><output id="or"></output><input type="range" id="er" min="0.25" max="1" step="0.01" value="0.4"></div>
+      <div class="quad" aria-live="polite"><div class="cell" id="rF"></div><div class="cell" id="rE"></div><div class="cell" id="rU"></div><div class="cell" id="rV"></div></div>
+    </div>
+  </div>
+  <div class="spg2">
+    <div class="fig gr" id="grW"><svg id="grf" role="img" aria-label="Potential and field versus distance"></svg></div>
+    <div>
+      <h3>Up the square is a slope. Down is an area.</h3>
+      <p>The same charge, now as graphs along a line out from <i>Q</i>. The red line touches <i>V</i>(<i>r</i>) where <i>q</i> sits: its slope is −<i>E</i>. The shaded region under <i>E</i>(<i>r</i>), from <i>q</i> all the way out to infinity, has an area equal to <i>V</i> at <i>q</i>.</p>
+      <div class="seg" role="group" aria-label="Graph view"><button id="vwF" aria-pressed="true">Graph <i>E</i> and <i>V</i></button><button id="vwT" aria-pressed="false">Graph <i>F</i> and <i>U</i> (× <i>q</i>)</button></div>
+      <p class="cap" id="gcap"></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:30px 34px;margin-top:20px}
+.rule{border-top:1px solid var(--ink);padding-top:12px}.rule svg{display:block;width:100%;height:auto;margin:4px 0 8px}.rule p{font-size:calc((15.5px)*var(--ts,1));margin:0}
+</style>
+<section class="band" id="rules"><div class="wrap">
+  <h2>Nine rules, each as a picture</h2>
+  <p>Most lost points on FEVU questions are sign and direction errors, not calculus errors. Each card shows the situation where the rule matters.</p>
+  <div class="rules" id="rulesG"></div>
+</div></section>
+
+<style>
+.cg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;margin-top:18px}
+.stc{min-height:560px}
+.kp{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 6px}.kp button{min-height:36px;padding:4px 10px;font:inherit;font-size:calc((14px)*var(--ts,1));background:var(--bg);color:var(--ink);border:1px solid var(--rule);cursor:pointer;border-radius:99px}
+.mv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:4px 0 10px}.mv button{min-height:50px;padding:6px 10px;font:inherit;font-size:calc((14.5px)*var(--ts,1));line-height:1.25;text-align:left;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);cursor:pointer}.mv button:hover{background:var(--pan)}
+.story{background:var(--bg);border:1px solid var(--ink);padding:10px 12px;font-size:calc((15px)*var(--ts,1));margin:0 0 12px}
+.up{color:var(--pos)}.dn{color:var(--neg)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.sm{min-height:250px;background:var(--bg);border:1px solid var(--rule);--halo:var(--bg)}
+.e2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px;margin-top:10px}
+@media(max-width:900px){.cg{grid-template-columns:minmax(0,1fr)}.stc{min-height:0;height:min(110vw,500px)}}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="capacitor"><div class="wrap">
+  <h2>Capacitor lab: is the battery still connected?</h2>
+  <p>The first question on any capacitor problem is what stays fixed. A connected battery holds <i>V</i>. A disconnected capacitor holds <i>Q</i>, because the charge has nowhere to go. Try one of the four classic moves and watch the picture explain itself.</p>
+  <div class="cg">
+    <div><div class="stage stc" id="stC" role="img" aria-label="3D parallel-plate capacitor with charges, field lines and equipotential planes"></div><div class="key3"><span><i class="sw p"></i>+Q plate and charges</span><span><i class="sw n"></i>−Q plate and charges</span><span>arrows = <b>E</b> (closer together = stronger)</span><span><i class="ln d"></i>dashed planes = equipotentials</span><span>faint dots = bound charges in a dielectric</span></div></div>
+    <div>
+      <div class="mv" aria-label="Classic moves"><button data-mv="dV">Double <i>d</i>, battery connected</button><button data-mv="dQ">Double <i>d</i>, disconnected</button><button data-mv="kV">Insert κ = 3, battery connected</button><button data-mv="kQ">Insert κ = 3, disconnected</button></div>
+      <div class="story" id="cstory" aria-live="polite"></div>
+      <div class="seg" role="group" aria-label="Circuit"><button id="cmB" aria-pressed="true">Battery connected</button><button id="cmI" aria-pressed="false">Disconnected</button></div>
+      <div class="ctl"><label for="cA">Plate area <i>A</i></label><output id="oA"></output><input type="range" id="cA" min="50" max="500" step="10" value="200"></div>
+      <div class="ctl"><label for="cd">Gap <i>d</i></label><output id="od"></output><input type="range" id="cd" min="1" max="10" step="0.1" value="2"></div>
+      <div class="ctl"><label for="ck">Dielectric constant κ</label><output id="ok"></output><input type="range" id="ck" min="1" max="8" step="0.1" value="1"></div>
+      <div class="kp" aria-label="Dielectric presets"><button data-k="1">Air 1.0</button><button data-k="2.1">Teflon 2.1</button><button data-k="3.5">Paper ≈3.5</button><button data-k="5.4">Mica ≈5.4</button></div>
+      <div class="ctl" id="rowV"><label for="cV">Battery voltage <i>V</i>₀</label><output id="oV"></output><input type="range" id="cV" min="1" max="24" step="1" value="12"></div>
+      <div class="btns"><button class="btn" id="cbase">Set baseline here</button><button class="btn" id="creset">Reset</button></div>
+    </div>
+  </div>
+  <div class="cg" style="margin-top:22px">
+    <div>
+      <div class="two">
+        <div class="fig sm" id="vxW"><svg id="vx" role="img" aria-label="Potential across the gap"></svg></div>
+        <div class="fig sm" id="vqW"><svg id="vq" role="img" aria-label="Voltage versus charge"></svg></div>
+      </div>
+    </div>
+    <div><table class="stack"><thead><tr><th>Quantity</th><th>Formula</th><th class="num">Value</th><th class="num">vs baseline</th></tr></thead><tbody id="ctb"></tbody></table></div>
+  </div>
+  <div class="e2" style="margin-top:30px">
+    <div>
+      <h3>Where the energy comes from</h3>
+      <p>Each extra bit of charge d<i>q</i> is pushed across the voltage already there, <i>v</i> = <i>q</i>/<i>C</i>, so d<i>W</i> = (<i>q</i>/<i>C</i>) d<i>q</i>. Adding it up is the triangle in the right-hand graph:</p>
+      <p class="beq"><i>U</i> = ∫₀<sup><i>Q</i></sup> (<i>q</i>/<i>C</i>) d<i>q</i> = <i>Q</i>²/2<i>C</i> = ½<i>QV</i> = ½<i>CV</i>²</p>
+      <p>Pick the form whose variables stay fixed: ½<i>CV</i>² when the battery is connected, <i>Q</i>²/2<i>C</i> when it is not.</p>
+    </div>
+    <div>
+      <h3>Where the energy lives</h3>
+      <p>It is stored in the field, with density <i>u</i> = ½κε₀<i>E</i>². Multiply by the gap volume <i>Ad</i> and you get ½<i>CV</i>² back.</p>
+      <p>A dielectric polarizes: its molecules line up and put bound charge of the opposite sign next to each plate (the small dots in the 3D view). That cancels part of the field, so for the same free charge <i>E</i> = <i>E</i>₀/κ and <i>C</i> rises by κ.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.steps{margin:0 0 12px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding:9px 0 9px 40px;position:relative;border-bottom:1px solid var(--rule);font-size:calc((15.5px)*var(--ts,1));color:var(--mut)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border:1.5px solid var(--rule);border-radius:50%;display:grid;place-items:center;font-weight:600}
+.steps li.on{color:var(--ink)}.steps li.on::before{border-color:var(--pos);color:var(--pos)}
+.stg{min-height:520px}
+</style>
+<section class="band" id="gauss"><div class="wrap">
+  <h2>Finding C for any shape: charge, Gauss, integrate, divide</h2>
+  <p>Every capacitance formula comes from the same four steps. Pick a shape and step through it; the 3D view adds one piece per step.</p>
+  <div class="cg">
+    <div><div class="stage stg" id="stG" role="img" aria-label="Capacitor geometry with Gaussian surface"></div><div class="key3"><span><i class="sw p"></i>inner conductor, +Q</span><span><i class="sw n"></i>outer conductor, −Q</span><span>wire mesh = Gaussian surface</span><span>grey arrows = <b>E</b></span><span><i class="ln k"></i>dark rod = path you integrate along</span></div></div>
+    <div>
+      <div class="seg" role="group" aria-label="Geometry" id="gk"><button data-g="plates" aria-pressed="false">Parallel plates</button><button data-g="coax" aria-pressed="true">Coaxial</button><button data-g="sphere" aria-pressed="false">Spherical</button></div>
+      <ol class="steps" id="gsteps"></ol>
+      <div class="btns"><button class="btn" id="gprev">Previous step</button><button class="btn" id="gnext">Next step</button></div>
+      <p class="cap"><i>C</i> depends only on shape, size and the material in the gap, never on <i>Q</i> or <i>V</i>. Fill the gap with a dielectric and every result is multiplied by κ.</p>
+    </div>
+  </div>
+  <div class="scroll" style="margin-top:26px"><table class="stack">
+    <thead><tr><th>Geometry</th><th>Field in the gap</th><th>|Δ<i>V</i>|</th><th>Capacitance</th></tr></thead>
+    <tbody>
+      <tr><td>Parallel plates: area <i>A</i>, gap <i>d</i></td><td><i>E</i> = <i>Q</i>/(ε₀<i>A</i>), uniform</td><td><i>Qd</i>/(ε₀<i>A</i>)</td><td><b><i>C</i> = ε₀<i>A</i>/<i>d</i></b></td></tr>
+      <tr><td>Coaxial cylinders: radii <i>a</i> &lt; <i>b</i>, length <i>L</i></td><td><i>E</i> = <i>Q</i>/(2πε₀<i>Lr</i>)</td><td><i>Q</i> ln(<i>b</i>/<i>a</i>)/(2πε₀<i>L</i>)</td><td><b><i>C</i> = 2πε₀<i>L</i>/ln(<i>b</i>/<i>a</i>)</b></td></tr>
+      <tr><td>Concentric spheres: radii <i>a</i> &lt; <i>b</i></td><td><i>E</i> = <i>Q</i>/(4πε₀<i>r</i>²)</td><td>(<i>Q</i>/4πε₀)(1/<i>a</i> − 1/<i>b</i>)</td><td><b><i>C</i> = 4πε₀<i>ab</i>/(<i>b</i> − <i>a</i>)</b></td></tr>
+      <tr><td>Isolated sphere: radius <i>R</i> (let <i>b</i> → ∞)</td><td><i>E</i> = <i>Q</i>/(4πε₀<i>r</i>²) outside</td><td><i>Q</i>/(4πε₀<i>R</i>)</td><td><b><i>C</i> = 4πε₀<i>R</i></b></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<style>
+.co{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:18px}
+.cof{min-height:330px;background:var(--bg);border:1px solid var(--rule);--halo:var(--bg)}
+@media(max-width:860px){.co{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="combos"><div class="wrap">
+  <h2>Series and parallel: the opposite of resistors</h2>
+  <div class="co">
+    <div class="fig cof" id="cofW"><svg id="cos" role="img" aria-label="Two capacitors with a battery"></svg></div>
+    <div>
+      <div class="seg" role="group" aria-label="Arrangement"><button id="coS" aria-pressed="true">Series</button><button id="coP" aria-pressed="false">Parallel</button></div>
+      <div class="ctl"><label for="c1">C₁</label><output id="o1"></output><input type="range" id="c1" min="1" max="10" step="0.5" value="2"></div>
+      <div class="ctl"><label for="c2">C₂</label><output id="o2"></output><input type="range" id="c2" min="1" max="10" step="0.5" value="6"></div>
+      <div class="ctl"><label for="ce">Battery ε</label><output id="oe"></output><input type="range" id="ce" min="1" max="24" step="1" value="12"></div>
+      <table style="margin-top:8px"><thead><tr><th></th><th class="num">C</th><th class="num">Q</th><th class="num">V</th><th class="num">U</th></tr></thead><tbody id="cotb"></tbody></table>
+      <p class="cap" id="cocap" style="margin-top:12px"></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.rcg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;margin-top:18px}
+.rcc{min-height:330px;background:var(--bg);border:1px solid var(--rule);--halo:var(--bg)}
+.rcf{min-height:330px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:calc((14.5px)*var(--ts,1));margin:8px 0 0}.lg span::before{content:"";display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.rd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:12px}
+.rd div{background:var(--bg);padding:8px 10px}.rd dt{font-size:calc((14px)*var(--ts,1));color:var(--mut)}.rd dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.der{font-size:calc((16px)*var(--ts,1));line-height:1.9;background:var(--pan);padding:14px 16px;overflow-x:auto}
+@media(max-width:900px){.rcg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.rd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="rc"><div class="wrap">
+  <h2>RC circuits: the same capacitor, now with time</h2>
+  <p>The dots are moving charge (conventional current). Watch them slow down as the capacitor fills: the fuller it gets, the more its own voltage pushes back against the battery.</p>
+  <div class="rcg">
+    <div class="fig rcc" id="rccW"><svg id="rcc" role="img" aria-label="RC circuit with moving charges"></svg></div>
+    <div><div class="fig rcf" id="rcfW"><svg id="rcs" role="img" aria-label="Charge and current versus time"></svg></div>
+      <div class="lg"><span style="color:var(--pos)">charge <i>q</i>/<i>q</i><sub>max</sub> (also <i>V<sub>C</sub></i>)</span><span style="color:var(--neg)">current <i>I</i>/<i>I</i>₀ (also <i>V<sub>R</sub></i>)</span></div></div>
+  </div>
+  <div class="rcg" style="margin-top:18px">
+    <div>
+      <div class="seg" role="group" aria-label="Process"><button id="rcC" aria-pressed="true">Charging</button><button id="rcD" aria-pressed="false">Discharging</button></div>
+      <div class="ctl"><label for="rR">Resistance <i>R</i></label><output id="oR"></output><input type="range" id="rR" min="1" max="100" step="1" value="10"></div>
+      <div class="ctl"><label for="rC">Capacitance <i>C</i></label><output id="oC"></output><input type="range" id="rC" min="10" max="500" step="10" value="100"></div>
+      <div class="ctl"><label for="rE">Battery ε</label><output id="oE"></output><input type="range" id="rE" min="1" max="24" step="1" value="9"></div>
+      <div class="ctl"><label for="rT">Time <i>t</i></label><output id="oT"></output><input type="range" id="rT" min="0" max="5" step="0.01" value="1"></div>
+      <div class="btns"><button class="btn" id="rcPlay">Play from t = 0</button></div>
+    </div>
+    <div>
+      <dl class="rd" id="rcd"></dl>
+      <div class="der" style="margin-top:14px">Loop rule while charging: ε − <i>iR</i> − <i>q</i>/<i>C</i> = 0, with <i>i</i> = d<i>q</i>/d<i>t</i><br>
+      Separate: d<i>q</i>/(<i>C</i>ε − <i>q</i>) = d<i>t</i>/(<i>RC</i>), integrate from <i>q</i> = 0 at <i>t</i> = 0<br>
+      <b><i>q</i>(<i>t</i>) = <i>C</i>ε(1 − <i>e</i><sup>−<i>t</i>/<i>RC</i></sup>)</b>, &nbsp;<b><i>i</i>(<i>t</i>) = (ε/<i>R</i>)<i>e</i><sup>−<i>t</i>/<i>RC</i></sup></b><br>
+      Discharging: <i>iR</i> = <i>q</i>/<i>C</i> with <i>i</i> = −d<i>q</i>/d<i>t</i>, so <b><i>q</i> = <i>Q</i>₀<i>e</i><sup>−<i>t</i>/<i>RC</i></sup></b><br>
+      Energy while charging: the battery supplies <i>C</i>ε², the capacitor keeps ½<i>C</i>ε², the resistor heats up by the other ½<i>C</i>ε², whatever <i>R</i> is.</div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px 28px;margin-top:16px}
+.qs details{border-bottom:1px solid var(--rule);padding:12px 0}.qs summary{cursor:pointer;font-weight:600;min-height:28px}.qs details p{margin:8px 0 0;font-size:calc((15.5px)*var(--ts,1))}
+footer{font-size:calc((14px)*var(--ts,1));color:var(--mut)}
+</style>
+<section class="band alt" id="check"><div class="wrap">
+  <h2>Check yourself</h2>
+  <p>Answer in your head first, then open it. Several of these are set up in the scenes above, so you can check by trying.</p>
+  <div class="qs">
+    <details><summary>An electron is released from rest in a uniform field. Does it drift toward higher or lower potential?</summary><p>Higher <i>V</i>. It moves opposite to <i>E</i>, and since its charge is negative, <i>U</i> = <i>qV</i> goes down as <i>V</i> goes up. On the landscape, switch to −<i>q</i> and the <i>U</i> view: the hill turns into a well and it rolls downhill.</p></details>
+    <details><summary>A charged capacitor is disconnected, then its plates are pulled apart. What happens to V, E and U?</summary><p><i>Q</i> is fixed and <i>C</i> = ε₀<i>A</i>/<i>d</i> falls. <i>V</i> = <i>Q</i>/<i>C</i> rises, <i>E</i> = <i>Q</i>/(ε₀<i>A</i>) stays the same, and <i>U</i> = <i>Q</i>²/2<i>C</i> rises. The extra energy is the work you did pulling the attracting plates apart.</p></details>
+    <details><summary>Same thing, but the battery stays connected.</summary><p><i>V</i> is fixed. <i>C</i> falls, so <i>Q</i> = <i>CV</i> falls (charge flows back into the battery). <i>E</i> = <i>V</i>/<i>d</i> falls and <i>U</i> = ½<i>CV</i>² falls.</p></details>
+    <details><summary>V(x) = 3x² − 2x (volts, x in meters). Find E at x = 1 m.</summary><p><i>E<sub>x</sub></i> = −d<i>V</i>/d<i>x</i> = −(6<i>x</i> − 2) = −4 V/m. Magnitude 4 V/m, pointing in the −<i>x</i> direction.</p></details>
+    <details><summary>2 μF and 6 μF in series across 12 V. Find the charge and the voltage on each.</summary><p><i>C</i><sub>eq</sub> = (2·6)/(2+6) = 1.5 μF, so <i>Q</i> = 18 μC on each. <i>V</i>₁ = 18/2 = 9 V and <i>V</i>₂ = 18/6 = 3 V. The smaller capacitor takes the bigger voltage. The series diagram starts on this case.</p></details>
+    <details><summary>How many time constants until a charging capacitor reaches 90% of its final charge?</summary><p>1 − <i>e</i><sup>−<i>t</i>/<i>τ</i></sup> = 0.90 gives <i>t</i> = <i>τ</i> ln 10 ≈ 2.3<i>τ</i>.</p></details>
+    <details><summary>What are the field and potential inside a hollow charged conducting sphere of radius R?</summary><p><i>E</i> = 0 everywhere inside (a Gaussian sphere there encloses no charge). <i>V</i> is constant inside and equal to its surface value, <i>kQ</i>/<i>R</i>. A zero field means a flat potential, not a zero potential.</p></details>
+    <details><summary>A +2 μC and a +8 μC charge are 3 m apart. Where between them is E = 0, and is V zero there too?</summary><p><i>k</i>(2)/<i>x</i>² = <i>k</i>(8)/(3 − <i>x</i>)² gives (3 − <i>x</i>)/<i>x</i> = 2, so <i>x</i> = 1 m from the 2 μC charge. <i>V</i> there is not zero: both potentials are positive and simply add. On the landscape, pick "Two +Q" and look at the saddle between the hills.</p></details>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+  <p style="margin:0">Constants used: <i>k</i> = 8.99×10⁹ N·m²/C², ε₀ = 8.85×10⁻¹² C²/(N·m²), <i>e</i> = 1.60×10⁻¹⁹ C. Dielectric constants are typical values; real materials vary. In the landscape the surface is rounded off right at each charge so it stays on screen; the numbers in the square use the exact formulas.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const sysRM=matchMedia('(prefers-reduced-motion: reduce)').matches;let RM=sysRM;
+const SET_DEF={theme:'auto',ts:1,lbl:'key',motion:sysRM?'off':'on',q3:'hi'};let SET={...SET_DEF};
+try{Object.assign(SET,JSON.parse(localStorage.getItem('fevu-settings')||'{}'))}catch(_){}
+const viewerTheme=document.documentElement.getAttribute('data-theme');let LEP=0;
+function applyRoot(){const r=document.documentElement;
+ if(SET.theme==='auto'){if(viewerTheme)r.setAttribute('data-theme',viewerTheme);else r.removeAttribute('data-theme')}else r.setAttribute('data-theme',SET.theme);
+ r.style.setProperty('--ts',String(SET.ts));RM=SET.motion==='off';r.classList.toggle('rm',RM)}
+applyRoot();
+const pxr=()=>SET.q3==='lo'?1:Math.min(2,window.devicePixelRatio||1);
+const K=8.99e9,EPS=8.854e-12;
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const sup=n=>String(n).split('').map(c=>SUP[c]||c).join('');
+const neg=s=>String(s).replace('-','−');
+function sci(x,p=3){if(!x)return '0';let e=Math.floor(Math.log10(Math.abs(x)));if(e>=-2&&e<=3)return neg(+x.toPrecision(p));let m=(x/10**e).toPrecision(p);if(Math.abs(+m)>=10){e++;m=(x/10**e).toPrecision(p)}return neg(m)+'×10'+sup(e)}
+const PF=[[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'μ'],[1e-9,'n'],[1e-12,'p']];
+const pref=x=>PF.find(p=>Math.abs(x)>=p[0]*.9995)||PF[PF.length-1];
+function si(x,u,p=3){if(!x)return '0 '+u;const f=pref(x);return neg(+(x/f[0]).toPrecision(p))+' '+f[1]+u}
+const f2=x=>neg(+(+x).toPrecision(3));
+function ticks(lo,hi,n){const s0=(hi-lo)/n,mg=10**Math.floor(Math.log10(s0)),f=s0/mg,st=(f<1.5?1:f<3?2:f<7?5:10)*mg,o=[];for(let v=Math.ceil(lo/st-1e-9)*st;v<=hi+st*1e-6;v+=st)o.push(Math.abs(v)<st*1e-6?0:v);return o}
+const fmtT=v=>neg(+v.toPrecision(3));
+const sgn=v=>(v>0?'+':'−');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function press(btns,on){btns.forEach(b=>b.setAttribute('aria-pressed',String(b===on)))}
+function labelStacks(){for(const t of document.querySelectorAll('table.stack')){const hs=[...t.tHead.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>{c.dataset.l=hs[i]||''})}}
+
+/* ---------- palette ---------- */
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const P={};function readPal(){for(const k of ['bg','ink','mut','rule','pan','pos','neg']){probe.style.color=`var(--${k})`;P[k]=getComputedStyle(probe).color}}readPal();
+const isDark=()=>{const m=(P.bg.match(/\d+/g)||[255,255,255]).map(Number);return m[0]+m[1]+m[2]<384};
+const themed=[];function onTheme(){readPal();themed.forEach(f=>f())}
+new MutationObserver(onTheme).observe(document.documentElement,{attributes:true});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',onTheme);
+
+/* ---------- callout layer: labels with leader lines ---------- */
+function Layer(el,before,pad){pad=pad||{t:4,b:4};
+ const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','ldr');sv.setAttribute('aria-hidden','true');
+ const bx=document.createElement('div');bx.className='lay';
+ if(before){el.insertBefore(sv,before);el.insertBefore(bx,before)}else{el.appendChild(sv);el.appendChild(bx)}
+ const map=new Map();
+ return{set(list){
+  const W=el.clientWidth,H=el.clientHeight,seen=new Set();let s='';
+  for(const it of list){seen.add(it.id);if(!it.keep&&(SET.lbl==='off'||(it.opt&&SET.lbl==='key')))it.hide=true;let d=map.get(it.id);
+   if(!d){d=document.createElement('div');bx.appendChild(d);map.set(it.id,d);d._h=null}
+   const cls='lbl'+(it.cls?' '+it.cls:'');if(d.className!==cls){d.className=cls;d._h=null}
+   if(it.hide){d.style.display='none';continue}
+   if(d.style.display==='none'){d.style.display='';d._h=null}
+   if(d._h!==it.html||d._e!==LEP){d.innerHTML=it.html;d._h=it.html;d._e=LEP;d._w=d.offsetWidth;d._hh=d.offsetHeight}
+   const w=d._w,h=d._hh,x=it.ax+it.dx,y=it.ay+it.dy;
+   let L=it.dx>0?x:it.dx<0?x-w:x-w/2,T=it.dy>0?y:it.dy<0?y-h:y-h/2;
+   L=clamp(L,4,Math.max(4,W-w-4));T=clamp(T,pad.t,Math.max(pad.t,H-h-pad.b));
+   d.style.transform=`translate(${L.toFixed(1)}px,${T.toFixed(1)}px)`;
+   if(!it.nl){const nx=clamp(it.ax,L,L+w),ny=clamp(it.ay,T,T+h);if(Math.hypot(nx-it.ax,ny-it.ay)>5)s+=`<line x1="${it.ax.toFixed(1)}" y1="${it.ay.toFixed(1)}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}"/>`;s+=`<circle cx="${it.ax.toFixed(1)}" cy="${it.ay.toFixed(1)}" r="2.6"/>`}}
+  for(const [id,d] of map)if(!seen.has(id))d.style.display='none';
+  sv.innerHTML=s}}}
+
+/* ---------- 3D infrastructure ---------- */
+let HAS3D=false;try{if(window.THREE){const c=document.createElement('canvas');HAS3D=!!(c.getContext('webgl')||c.getContext('experimental-webgl'))}}catch(_){}
+if(!HAS3D)document.querySelectorAll('.stage').forEach(s=>s.insertAdjacentHTML('beforeend','<p class="no3d">This 3D view needs WebGL, which is turned off or blocked in this browser. Everything else on the page still works.</p>'));
+const stages=[];let V3,SPH,CONE,CYL,BOX,UP,Q0,M4,P3,S3;const MATS=[];
+function mat(type,key,o={}){const m=new THREE[type](o);m._k=key;if(key)m.color.setStyle(P[key]);MATS.push(m);return m}
+function setKey(m,k){if(m._k!==k){m._k=k;m.color.setStyle(P[k])}}
+if(HAS3D){
+ V3=(x,y,z)=>new THREE.Vector3(x,y,z);SPH=new THREE.SphereGeometry(1,14,10);CONE=new THREE.ConeGeometry(1,1,14);CYL=new THREE.CylinderGeometry(1,1,1,12);BOX=new THREE.BoxGeometry(1,1,1);
+ UP=V3(0,1,0);Q0=new THREE.Quaternion();M4=new THREE.Matrix4();P3=V3(0,0,0);S3=V3(1,1,1);
+ themed.push(()=>{for(const m of MATS)if(m._k)m.color.setStyle(P[m._k]);stages.forEach(s=>{s.dirty=true;s.theme&&s.theme()})});
+}
+function Stage(el,o){
+ const S={el,dirty:true,vis:false,orb:{th:o.th,ph:o.ph,r:o.r},home:{th:o.th,ph:o.ph,r:o.r},goal:null};
+ const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(pxr());
+ const first=el.firstChild;el.insertBefore(R.domElement,first);S.R=R;
+ S.L=Layer(el,first,o.pad);
+ S.scene=new THREE.Scene();S.cam=new THREE.PerspectiveCamera(o.fov||36,1,.05,200);S.tgt=V3(...o.tgt);
+ S.scene.add(new THREE.HemisphereLight(0xffffff,0x8a8f99,.9));const dl=new THREE.DirectionalLight(0xffffff,.55);dl.position.set(5,10,7);S.scene.add(dl);
+ S.size=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;R.setSize(w,h,false);S.cam.aspect=w/h;S.cam.updateProjectionMatrix();S.dirty=true};
+ const roSt=new ResizeObserver(S.size);roSt.observe(el);
+ const ioSt=new IntersectionObserver(es=>{S.vis=es[0].isIntersecting;if(S.vis)S.dirty=true});ioSt.observe(el);
+ const cv=R.domElement;let drag=null,pinch=null;const ptrs=new Map();S.rmin=o.r*.35;S.rmax=o.r*2.2;
+ S.zoom=f=>{S.orb.r=clamp(S.orb.r*f,S.rmin,S.rmax);S.goal=null;S.dirty=true;S.onUser&&S.onUser()};
+ cv.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,r:S.orb.r};drag=null;S.down=null;return}
+  S.down={x:e.clientX,y:e.clientY};if(S.pick&&S.pick(e,'down'))return;drag={x:e.clientX,y:e.clientY,th:S.orb.th,ph:S.orb.ph,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}cv.style.cursor='grabbing'});
+ cv.addEventListener('pointermove',e=>{if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];S.orb.r=clamp(pinch.r*pinch.d/(Math.hypot(a[0]-b[0],a[1]-b[1])||1),S.rmin,S.rmax);S.goal=null;S.dirty=true;S.onUser&&S.onUser();return}
+  if(S.dragging){S.pick(e,'move');return}if(!drag)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4){drag.moved=true;S.onUser&&S.onUser()}
+  S.orb.th=drag.th-(e.clientX-drag.x)*.008;S.orb.ph=clamp(drag.ph-(e.clientY-drag.y)*.006,.04,1.55);S.goal=null;S.dirty=true;S.onOrbit&&S.onOrbit()});
+ const upH=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(S.dragging)S.pick(e,'up');else if(S.down&&S.tap&&Math.hypot(e.clientX-S.down.x,e.clientY-S.down.y)<6)S.tap(e);drag=null;S.down=null;cv.style.cursor='grab'};
+ cv.addEventListener('pointerup',upH);cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);pinch=null;drag=null;S.down=null;S.dragging=false});
+ cv.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();S.zoom(Math.exp(clamp(e.deltaY,-60,60)*.01))},{passive:false});
+ const zc=document.createElement('div');zc.className='zc';zc.innerHTML='<button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset" aria-label="Reset the view">Reset</button>';el.appendChild(zc);
+ zc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const z=b.dataset.z;if(z==='in')S.zoom(1/1.25);else if(z==='out')S.zoom(1.25);else if(S.onReset)S.onReset();else S.view(S.home.th,S.home.ph,S.home.r)});
+ S.ndc=e=>{const b=cv.getBoundingClientRect();return new THREE.Vector2((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1)};
+ S.proj=v=>{const p=v.clone().project(S.cam);return{x:(p.x+1)/2*el.clientWidth,y:(1-p.y)/2*el.clientHeight,ok:p.z<1&&p.z>-1}};
+ S.view=(th,ph,r)=>{S.goal={th,ph,r:r??S.orb.r};if(RM){Object.assign(S.orb,S.goal);S.goal=null}S.dirty=true};
+ S.pt=(o,id,p3,html,dx,dy,cls,hideSm)=>{if(hideSm&&(el.clientWidth<600||SET.lbl==='key'))return;const p=S.proj(p3);o.push({id,ax:p.x,ay:p.y,html,dx,dy,cls,hide:!p.ok})};
+ stages.push(S);return S}
+function arrowMesh(m,r){const g=new THREE.Group(),a=new THREE.Mesh(CYL,m),b=new THREE.Mesh(CONE,m);g.add(a,b);
+ g.set=(from,dir,len)=>{if(len<=1e-3){g.visible=false;return}const hl=Math.min(len*.45,r*6.5),sl=len-hl;g.position.copy(from);g.quaternion.setFromUnitVectors(UP,dir.clone().normalize());a.scale.set(r,Math.max(sl,1e-3),r);a.position.set(0,sl/2,0);b.scale.set(r*2.7,hl,r*2.7);b.position.set(0,sl+hl/2,0)};
+ g.mat=x=>{a.material=x;b.material=x};return g}
+function wire(a,b,r,m){const d=b.clone().sub(a),L=d.length(),w=new THREE.Mesh(CYL,m);w.scale.set(r,Math.max(L,1e-3),r);w.position.copy(a).addScaledVector(d,.5);if(L>1e-6)w.quaternion.setFromUnitVectors(UP,d.normalize());return w}
+let lastLoop=0;
+function loop(t){for(const S of stages){if(!S.vis)continue;
+  if(S.goal){const g=S.goal,o=S.orb;o.th+=(g.th-o.th)*.14;o.ph+=(g.ph-o.ph)*.14;o.r+=(g.r-o.r)*.14;if(Math.abs(g.th-o.th)+Math.abs(g.ph-o.ph)+Math.abs(g.r-o.r)<2e-3){Object.assign(o,g);S.goal=null}S.dirty=true}
+  if(S.tick&&S.tick(t))S.dirty=true;
+  if(!S.dirty)continue;S.dirty=false;
+  const o=S.orb,c=S.cam;c.position.set(S.tgt.x+o.r*Math.sin(o.ph)*Math.sin(o.th),S.tgt.y+o.r*Math.cos(o.ph),S.tgt.z+o.r*Math.sin(o.ph)*Math.cos(o.th));c.lookAt(S.tgt);c.updateMatrixWorld();
+  S.R.render(S.scene,c);if(S.labels)S.L.set(S.labels())}
+ requestAnimationFrame(loop)}
+
+/* =====================================================================
+   1. THE LANDSCAPE
+   ===================================================================== */
+const CF={plus:[[0,0,1]],minus:[[0,0,-1]],dipole:[[-1.6,0,1],[1.6,0,-1]],pair:[[-1.6,0,1],[1.6,0,1]]};
+const REST={plus:[2.1,1.5],minus:[2.1,1.5],dipole:[0,1.7],pair:[0,1.7]};
+const H={cfg:'plus',qs:1,lens:'EV',f:1,ft:1,bx:2.1,bz:1.5,run:null,done:null,val:{}};
+const SOFT=.35,HM=2.4,NG=110,EX=4;
+const vS=(x,z)=>{let v=0;for(const c of CF[H.cfg])v+=c[2]/Math.sqrt((x-c[0])**2+(z-c[1])**2+SOFT*SOFT);return v};
+const eS=(x,z)=>{let a=0,b=0;for(const c of CF[H.cfg]){const dx=x-c[0],dz=z-c[1],d3=(dx*dx+dz*dz+SOFT*SOFT)**1.5;a+=c[2]*dx/d3;b+=c[2]*dz/d3}return[a,b]};
+const hV=v=>HM*Math.tanh(v/HM),hAt=(x,z)=>H.f*hV(vS(x,z));
+const UJ=K*2e-6*1e-6/.1; // joules per landscape unit of U
+function heroVals(){const k=K,Q=2e-6,u=.1,q=H.qs*1e-6;let V=0,Ex=0,Ez=0;
+ for(const c of CF[H.cfg]){const dx=(H.bx-c[0])*u,dz=(H.bz-c[1])*u,r=Math.hypot(dx,dz);V+=k*Q*c[2]/r;Ex+=k*Q*c[2]*dx/r**3;Ez+=k*Q*c[2]*dz/r**3}
+ const E=Math.hypot(Ex,Ez);H.val={V,E,U:q*V,F:Math.abs(q)*E};
+ $('hvF').textContent=sci(H.val.F)+' N';$('hvE').textContent=sci(E)+' N/C';$('hvU').textContent=sci(H.val.U)+' J';$('hvV').textContent=sci(V)+' V'}
+const LENS={
+ EV:{n:['nE','nV'],t:'E and V: slope and height',eq:'<i>E</i> = −d<i>V</i>/d<i>s</i> &nbsp;&nbsp; Δ<i>V</i> = −∫<b><i>E</i></b>·d<b><i>s</i></b>',p:['Read the surface as a map of <i>V</i>. The thin arrow above the ball points straight downhill, and it gets longer where the ground is steeper: that is <i>E</i>. The dashed triangle is the slope itself, the drop in <i>V</i> over a short run.','The rings are lines of equal height: equipotentials. <i>E</i> always crosses them at right angles, and where they crowd together the slope, and so <i>E</i>, is largest.']},
+ FE:{n:['nF','nE'],t:'F and E: multiply by q',eq:'<b><i>F</i></b> = <i>q</i><b><i>E</i></b> &nbsp;&nbsp; <b><i>E</i></b> = <b><i>F</i></b>/<i>q</i>',p:['The thin arrow is <i>E</i>: it belongs to the place. The thick arrow, coloured like <i>q</i>, is <i>F</i>: what this particular charge feels. Flip the test charge below and only <i>F</i> turns around.','This is the sideways move on the square: no calculus, just multiply or divide by <i>q</i>.']},
+ UV:{n:['nU','nV'],t:'U and V: the landscape q actually feels',eq:'<i>U</i> = <i>qV</i> &nbsp;&nbsp; <i>V</i> = <i>U</i>/<i>q</i>',p:['Multiply every height by <i>q</i> and you get the <i>U</i> landscape. For +<i>q</i> it has the same shape. For −<i>q</i> it turns upside down: hills of <i>V</i> become wells of <i>U</i>. Switch the test charge to watch it flip.','That is why a negative charge "climbs" <i>V</i>: on its own <i>U</i> landscape it is still rolling downhill.']},
+ FU:{n:['nF','nU'],t:'F and U: everything rolls downhill on U',eq:'<i>F</i> = −d<i>U</i>/d<i>s</i> &nbsp;&nbsp; Δ<i>U</i> = −<i>W</i><sub>field</sub>',p:['On the <i>U</i> landscape the force always points downhill, for either sign of <i>q</i>. Press Release: <i>q</i> slides off, <i>U</i> turns into kinetic energy <i>K</i>, and the energy bars show <i>K</i> + <i>U</i> staying constant.','Going down the square, from <i>F</i> to <i>U</i>, is integrating: Δ<i>U</i> is minus the work the force does along the path.']}};
+const edBtns=[...document.querySelectorAll('.ed')];
+function lensText(){const d=LENS[H.lens];press(edBtns,edBtns.find(b=>b.dataset.e===H.lens));document.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',d.n.includes(n.id)));
+ $('lens').innerHTML=`<h3>${d.t}</h3><div class="beq">${d.eq}</div><p>${d.p[0]}</p>`;
+ const uL=H.lens==='UV'||H.lens==='FU';
+ $('hcap').innerHTML=uL?`Surface height: <b>U = qV</b> for q = ${H.qs>0?'+':'−'}1.0 μC${H.qs<0?'. Every height is flipped.':''} Red = positive, blue = negative.`:'Surface height: <b>V</b>, the potential. Red = positive, blue = negative.'}
+let hero3=()=>{};
+if(HAS3D){
+ const SH=Stage($('stH'),{th:.5,ph:1.0,r:12.4,tgt:[0,.1,0],pad:{t:34,b:58}});
+ const sg=new THREE.PlaneGeometry(2*EX,2*EX,NG,NG);sg.rotateX(-Math.PI/2);
+ const nv=sg.attributes.position.count,vb=new Float32Array(nv),hb=new Float32Array(nv);
+ sg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(nv*3),3));
+ const surf=new THREE.Mesh(sg,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));SH.scene.add(surf);
+ const cN=new THREE.Color(),cP=new THREE.Color(),cM=new THREE.Color(),tc=new THREE.Color();
+ const hcol=()=>{cN.set(isDark()?'#3c434e':'#eceef2');cP.setStyle(P.pos);cM.setStyle(P.neg)};hcol();
+ const mInk=mat('MeshLambertMaterial','ink'),mPos=mat('MeshLambertMaterial','pos'),mNeg=mat('MeshLambertMaterial','neg');
+ const cGeo=new THREE.BufferGeometry(),zGeo=new THREE.BufferGeometry(),aGeo=new THREE.BufferGeometry(),tGeo=new THREE.BufferGeometry();
+ const tLines=new THREE.LineSegments(tGeo,mat('LineBasicMaterial','ink'));
+ SH.scene.add(new THREE.LineSegments(cGeo,mat('LineBasicMaterial','ink',{transparent:true,opacity:.4})),new THREE.LineSegments(zGeo,mat('LineBasicMaterial','ink')),new THREE.LineSegments(aGeo,mat('LineBasicMaterial','ink',{transparent:true,opacity:.72})),tLines);
+ const ball=new THREE.Mesh(SPH,mPos);ball.scale.setScalar(.17);const hit=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({visible:false}));hit.scale.setScalar(.45);SH.scene.add(ball,hit);
+ const aE=arrowMesh(mInk,.03),aF=arrowMesh(mPos,.045);SH.scene.add(aE,aF);
+ const chG=new THREE.Group();SH.scene.add(chG);
+ const LEV=[];for(let k=-10;k<=10;k++)if(k)LEV.push(k*.25);
+ let cSeg=[],cLv=[],zSeg=[],cAnc=null;
+ const build=()=>{const p=sg.attributes.position;for(let i=0;i<nv;i++){vb[i]=vS(p.getX(i),p.getZ(i));hb[i]=hV(vb[i])}
+  cSeg=[];cLv=[];zSeg=[];const n=NG+1,s=2*EX/NG;
+  const run=(lev,out,lv)=>{for(let j=0;j<NG;j++)for(let i=0;i<NG;i++){const k=j*n+i,a=vb[k]-lev,b=vb[k+1]-lev,c=vb[k+n+1]-lev,d=vb[k+n]-lev,x0=-EX+i*s,z0=-EX+j*s,q=[];
+    if((a>0)!==(b>0))q.push(x0+s*a/(a-b),z0);if((b>0)!==(c>0))q.push(x0+s,z0+s*b/(b-c));if((c>0)!==(d>0))q.push(x0+s-s*c/(c-d),z0+s);if((d>0)!==(a>0))q.push(x0,z0+s-s*d/(d-a));
+    for(let m=0;m+3<q.length;m+=4){out.push(q[m],q[m+1],q[m+2],q[m+3]);if(lv)lv.push(lev)}}};
+  for(const l of LEV)run(l,cSeg,cLv);if(H.cfg==='dipole')run(0,zSeg,null);
+  chG.clear();CF[H.cfg].forEach(c=>{const m=new THREE.Mesh(SPH,c[2]>0?mPos:mNeg);m.scale.setScalar(.13);m.userData.c=c;chG.add(m)});
+  const c0=CF[H.cfg][0];cAnc=null;for(let t=.3;t<3.9;t+=.01){if(Math.abs(vS(c0[0],c0[1]+t))<=.75){cAnc=[c0[0],c0[1]+t];break}}};
+ const layBall=()=>{
+  const y0=hAt(H.bx,H.bz),[ex,ez]=eS(H.bx,H.bz),m=Math.hypot(ex,ez),ux=m?ex/m:1,uz=m?ez/m:0,len=Math.min(1.7,.4+.62*Math.sqrt(m));
+  ball.position.set(H.bx,y0+.17,H.bz);hit.position.copy(ball.position);ball.material=H.qs>0?mPos:mNeg;aF.mat(H.qs>0?mPos:mNeg);
+  const sE=H.lens==='EV'||H.lens==='FE',sF=H.lens==='FE'||H.lens==='FU';aE.visible=sE;aF.visible=sF;
+  const b=ball.position.clone();
+  if(sE)aE.set(V3(H.bx,y0+.68,H.bz),V3(ux,0,uz),len);
+  if(sF)aF.set(b,V3(H.qs*ux,0,H.qs*uz),len);
+  H.anc={ball:b,eTip:V3(H.bx+ux*len,y0+.68,H.bz+uz*len),fTip:V3(H.bx+H.qs*ux*len,y0+.17,H.bz+H.qs*uz*len)};
+  tLines.visible=H.lens==='EV'&&m>.02&&!H.run;
+  if(tLines.visible){const r=.95,x1=H.bx+ux*r,z1=H.bz+uz*r,y1=hAt(x1,z1);tGeo.setAttribute('position',new THREE.Float32BufferAttribute([H.bx,y0+.03,H.bz,x1,y0+.03,z1,x1,y0+.03,z1,x1,y1+.03,z1],3));tGeo.computeBoundingSphere();H.anc.rise=V3(x1,(y0+y1)/2,z1)}
+  heroVals();SH.dirty=true};
+ const layAll=()=>{const f=H.f,p=sg.attributes.position,col=sg.attributes.color;
+  for(let i=0;i<nv;i++){p.setY(i,f*hb[i]);const t=Math.tanh(f*vb[i]*.9);tc.copy(cN).lerp(t>0?cP:cM,Math.min(1,Math.pow(Math.abs(t),.85)*.92));col.setXYZ(i,tc.r,tc.g,tc.b)}
+  p.needsUpdate=true;col.needsUpdate=true;sg.computeVertexNormals();sg.computeBoundingSphere();
+  const lines=(geo,seg,lv,lift)=>{const a=new Float32Array(seg.length/4*6);for(let m=0,o=0;m<seg.length;m+=4){const y=(lv?f*hV(lv[m/4]):0)+lift;a[o++]=seg[m];a[o++]=y;a[o++]=seg[m+1];a[o++]=seg[m+2];a[o++]=y;a[o++]=seg[m+3]}geo.setAttribute('position',new THREE.BufferAttribute(a,3));geo.computeBoundingSphere()};
+  lines(cGeo,cSeg,cLv,.025);lines(zGeo,zSeg,null,.03);
+  const ar=[],sg2=(H.lens==='UV'||H.lens==='FU')?H.qs:1,cs=Math.cos(.45),sn=Math.sin(.45);
+  for(let x=-3.6;x<=3.61;x+=.8)for(let z=-3.6;z<=3.61;z+=.8){if(CF[H.cfg].some(c=>Math.hypot(x-c[0],z-c[1])<.6))continue;
+   const [ex,ez]=eS(x,z),m=Math.hypot(ex,ez);if(m<1e-3)continue;
+   const ux=sg2*ex/m,uz=sg2*ez/m,len=Math.min(.6,.2+.32*Math.sqrt(m)),x2=x+ux*len,z2=z+uz*len,y1=hAt(x,z)+.05,y2=hAt(x2,z2)+.05,hl=.14;
+   ar.push(x,y1,z,x2,y2,z2);for(const s of [1,-1])ar.push(x2,y2,z2,x2-hl*(ux*cs-s*uz*sn),y2,z2-hl*(s*ux*sn+uz*cs))}
+  aGeo.setAttribute('position',new THREE.Float32BufferAttribute(ar,3));aGeo.computeBoundingSphere();
+  for(const m of chG.children){const c=m.userData.c;m.position.set(c[0],hAt(c[0],c[1])+.13,c[1])}
+  layBall()};
+ const eBox=$('hE');
+ const energy=()=>{const R=H.run||H.last;if(!R){eBox.hidden=true;return}eBox.hidden=false;
+  const Kd=.5*(R.vx*R.vx+R.vz*R.vz),Ud=H.qs*vS(R.x,R.z);R.mx=Math.max(R.mx||0,Math.abs(Kd),Math.abs(Ud),Math.abs(Kd+Ud),1e-6);
+  const row=(n,v,c)=>`<div class="er"><span>${n}</span><div class="bar"><i style="width:${(Math.abs(v)/R.mx*50).toFixed(1)}%;background:${c};${v<0?'transform:translateX(-100%)':''}"></i></div><b>${f2(v*UJ)} J</b></div>`;
+  eBox.innerHTML=row('K',Kd,'var(--ink)')+row('U',Ud,H.qs>0?'var(--pos)':'var(--neg)')+row('K + U',Kd+Ud,'var(--mut)')+`<p>${H.done?H.done+'. ':''}K + U holds steady while U turns into K.</p>`};
+ const step=T=>{const R=H.run,n=Math.max(1,Math.ceil(T/.002)),h=T/n;
+  for(let i=0;i<n;i++){const [ex,ez]=eS(R.x,R.z);R.vx+=H.qs*ex*h;R.vz+=H.qs*ez*h;R.x+=R.vx*h;R.z+=R.vz*h;R.t+=h;
+   if(Math.abs(R.x)>3.85||Math.abs(R.z)>3.85){R.end='q rolled off the edge of the map';break}
+   if(CF[H.cfg].some(c=>Math.hypot(R.x-c[0],R.z-c[1])<.3)){R.end='q reached a source charge';break}}
+  H.bx=clamp(R.x,-3.9,3.9);H.bz=clamp(R.z,-3.9,3.9);
+  if(R.end||R.t>12){H.done=R.end||'Stopped';H.last=R;H.run=null}
+  layBall();energy()};
+ let lastH=0;
+ SH.tick=t=>{const dt=lastH?Math.min(.05,(t-lastH)/1000):.016;lastH=t;let ch=false;
+  if(H.f!==H.ft){H.f=RM?H.ft:H.f+(H.ft-H.f)*Math.min(1,dt*6);if(Math.abs(H.ft-H.f)<.01)H.f=H.ft;layAll();ch=true}
+  if(H.run){step(dt*2.2);ch=true}return ch};
+ const ray=new THREE.Raycaster();
+ const moveTo=e=>{ray.setFromCamera(SH.ndc(e),SH.cam);const h=ray.intersectObject(surf)[0];if(!h)return;const x=clamp(h.point.x,-3.8,3.8),z=clamp(h.point.z,-3.8,3.8);if(CF[H.cfg].some(c=>Math.hypot(x-c[0],z-c[1])<.4))return;H.bx=x;H.bz=z;H.run=null;H.last=null;H.done=null;energy();layBall()};
+ SH.pick=(e,ph)=>{if(ph==='down'){ray.setFromCamera(SH.ndc(e),SH.cam);if(ray.intersectObject(hit).length){SH.dragging=true;try{SH.R.domElement.setPointerCapture(e.pointerId)}catch(_){}return true}return false}
+  if(ph==='move')moveTo(e);if(ph==='up')SH.dragging=false};
+ SH.tap=moveTo;
+ SH.labels=()=>{const o=[],A=H.anc,v=H.val,L=H.lens,pt=SH.pt;
+  const away=(tip,k=28)=>{const a=SH.proj(A.ball),b=SH.proj(tip);const dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy)||1;return[dx/n*k,dy/n*k]};
+  chG.children.forEach((m,i)=>{const c=m.userData.c,one=CF[H.cfg].length===1;pt(o,'c'+i,m.position,`<b>${c[2]>0?'+Q':'−Q'}</b>${SH.el.clientWidth<600?'':': '+(H.f*c[2]>0?'a hill':'a well')}`,one||c[0]<0?-26:26,-34,(c[2]>0?'p':'n')+' s')});
+  if(SH.orb.ph<.3&&cAnc)pt(o,'map',V3(cAnc[0],hAt(cAnc[0],cAnc[1]),cAnc[1]),'<b>Seen from above</b>, the landscape is the 2D map from the textbook: rings are equipotential lines, arrows are field lines',-30,60,'k s');
+  if(H.cfg==='dipole'&&!H.run)pt(o,'zero',V3(0,.03,-2.4),'<b>V = 0</b> all along this line, yet E is not zero here',18,-30,'s',true);
+  if(H.run||H.last){pt(o,'ball',A.ball,H.run?'q is moving: U turns into K':'q has stopped here',-26,30,'s')}
+  else if(L==='EV'){
+   pt(o,'ball',A.ball,`<b>Height = V</b><br>here V = ${sci(v.V)} V`,-26,32,'s');
+   const d=away(A.eTip);pt(o,'eTip',A.eTip,`<b>E points straight downhill</b><br>|E| = steepness = ${sci(v.E)} N/C`,d[0],d[1]-14,'k');
+   if(A.rise&&tLines.visible)pt(o,'rise',A.rise,'drop in V ÷ run ≈ E',d[0]*.8,d[1]+26,'s',true);
+   if(cAnc)pt(o,'ring',V3(cAnc[0],hAt(cAnc[0],cAnc[1])+.03,cAnc[1]),'<b>Rings: equipotentials</b>, equal steps of V. Crowded rings mean a strong E',-34,40,'s',true)}
+  else if(L==='FE'){
+   const d1=away(A.eTip);pt(o,'eTip',A.eTip,`<b>E = ${sci(v.E)} N/C</b><br>the same arrow for any q`,d1[0],d1[1]-16,'k');
+   const d2=away(A.fTip);pt(o,'fTip',A.fTip,`<b>F = qE = ${sci(v.F)} N</b>${H.qs<0?'<br>q &lt; 0, so F points opposite E':'<br>q &gt; 0, so F points along E'}`,d2[0],d2[1]+16,H.qs>0?'p':'n');
+   pt(o,'ball',A.ball,`q = ${H.qs>0?'+':'−'}1.0 μC`,-26,32,'s')}
+  else if(L==='UV'){
+   pt(o,'ball',A.ball,`<b>Height = U = qV</b><br>here U = ${sci(v.U)} J`,-26,32,'s');
+   if(cAnc)pt(o,'ring',V3(cAnc[0],hAt(cAnc[0],cAnc[1])+.03,cAnc[1]),`Same rings, same places: U = qV just rescales${H.qs<0?' and flips':''} V`,-34,40,'s',true)}
+  else{
+   const d2=away(A.fTip);pt(o,'fTip',A.fTip,`<b>F points downhill on U</b><br>F = ${sci(v.F)} N. Press Release to let q go`,d2[0],d2[1]+16,H.qs>0?'p':'n');
+   pt(o,'ball',A.ball,`U = ${sci(v.U)} J`,-26,32,'s');
+   pt(o,'arr',V3(-3.2,hAt(-3.2,-2.4)+.05,-2.4),'small arrows: F = qE at every point',-10,-36,'s',true)}
+  return o};
+ SH.theme=()=>{hcol();layAll()};
+ hero3=(full)=>{if(full)build();layAll()};
+ H.view=SH.view;H.release=()=>{H.run={x:H.bx,z:H.bz,vx:0,vz:0,t:0};H.last=null;H.done=null;energy();layBall()};H.energy=energy;H.layBall=layBall;
+}
+function setLens(k){H.lens=k;H.ft=(k==='UV'||k==='FU')?H.qs:1;lensText();hero3(false)}
+edBtns.forEach(b=>b.addEventListener('click',()=>setLens(b.dataset.e)));
+const cfgB=[...$('hcfg').querySelectorAll('button')],qB=[...$('hq').querySelectorAll('button')];
+cfgB.forEach(b=>b.addEventListener('click',()=>{H.cfg=b.dataset.c;press(cfgB,b);[H.bx,H.bz]=REST[H.cfg];H.run=null;H.last=null;H.done=null;H.energy&&H.energy();hero3(true);heroVals()}));
+qB.forEach(b=>b.addEventListener('click',()=>{H.qs=+b.dataset.q;press(qB,b);if(H.lens==='UV'||H.lens==='FU')H.ft=H.qs;lensText();hero3(false);heroVals()}));
+$('hrel').addEventListener('click',()=>{if(H.release){if(H.lens==='EV'||H.lens==='UV')setLens('FU');H.release()}});
+$('hres').addEventListener('click',()=>{[H.bx,H.bz]=REST[H.cfg];H.run=null;H.last=null;H.done=null;H.energy&&H.energy();hero3(false);heroVals()});
+const svB=[...document.querySelectorAll('.sv button')];
+svB.forEach(b=>b.addEventListener('click',()=>{press(svB,b);if(!H.view)return;const v=b.dataset.v;if(v==='top')H.view(0,.04,12.6);else if(v==='side')H.view(0,1.5,12.6);else H.view(.5,1.0,12.4)}));
+
+/* =====================================================================
+   2. POINT CHARGE IN 3D + GRAPHS
+   ===================================================================== */
+const ex={Q:2,q:1,r:.4,view:'f'};
+let space3=()=>{};
+if(HAS3D){
+ const SP=Stage($('stS'),{th:.55,ph:1.12,r:14,tgt:[1.2,-.2,0]});
+ const mPos=mat('MeshLambertMaterial','pos'),mNeg=mat('MeshLambertMaterial','neg'),mInk=mat('MeshLambertMaterial','ink'),mMut=mat('MeshLambertMaterial','mut');
+ const sQ=new THREE.Mesh(SPH,mPos);sQ.scale.setScalar(.3);SP.scene.add(sQ);
+ const NL=26,dirs=[];for(let i=0;i<NL;i++){const y=1-2*(i+.5)/NL,rr=Math.sqrt(1-y*y),t=i*2.399963;dirs.push(V3(Math.cos(t)*rr,y,Math.sin(t)*rr))}
+ const fl=[];dirs.forEach(d=>fl.push(d.x*.36,d.y*.36,d.z*.36,d.x*4.7,d.y*4.7,d.z*4.7));
+ const flg=new THREE.BufferGeometry();flg.setAttribute('position',new THREE.Float32BufferAttribute(fl,3));SP.scene.add(new THREE.LineSegments(flg,mat('LineBasicMaterial','mut',{transparent:true,opacity:.6})));
+ const QF=dirs.map(d=>new THREE.Quaternion().setFromUnitVectors(UP,d)),QB=dirs.map(d=>new THREE.Quaternion().setFromUnitVectors(UP,d.clone().negate()));
+ const fc=new THREE.InstancedMesh(CONE,mMut,NL*2);SP.scene.add(fc);
+ const mSh=mat('MeshBasicMaterial','pos',{transparent:true,opacity:.05,depthWrite:false,side:THREE.DoubleSide}),mHi=mat('MeshBasicMaterial','pos',{transparent:true,opacity:.14,depthWrite:false,side:THREE.DoubleSide});
+ const SG=new THREE.SphereGeometry(1,48,28);
+ const ring=r=>{const p=[];for(let i=0;i<72;i++){const a=i/72*Math.PI*2;p.push(V3(Math.cos(a)*r,0,Math.sin(a)*r))}return new THREE.BufferGeometry().setFromPoints(p)};
+ const lM=mat('LineBasicMaterial','mut',{transparent:true,opacity:.7}),lK=mat('LineBasicMaterial','ink');
+ [4,2,4/3,1].forEach(r=>{const m=new THREE.Mesh(SG,mSh);m.scale.setScalar(r);SP.scene.add(m);SP.scene.add(new THREE.LineLoop(ring(r),lM))});
+ const hi=new THREE.Mesh(SG,mHi),hiR=new THREE.LineLoop(ring(1),lK);SP.scene.add(hi,hiR);
+ const tq=new THREE.Mesh(SPH,mPos);tq.scale.setScalar(.17);SP.scene.add(tq);
+ const aE=arrowMesh(mInk,.03),aF=arrowMesh(mPos,.045);SP.scene.add(aE,aF);
+ const SHD=V3(.15,1,.3).normalize();let gi=0,gs=-9;dirs.forEach((d,i)=>{const s=-d.x+d.y+.4*d.z;if(s>gs){gs=s;gi=i}});const GD=dirs[gi];
+ space3=()=>{const R=ex.r*4,pos=ex.Q>0;setKey(mSh,pos?'pos':'neg');setKey(mHi,pos?'pos':'neg');sQ.material=pos?mPos:mNeg;
+  hi.scale.setScalar(R);hiR.scale.setScalar(R);
+  dirs.forEach((d,i)=>[1.55,3.15].forEach((r,j)=>{M4.compose(P3.copy(d).multiplyScalar(r),pos?QF[i]:QB[i],S3.set(.07,.2,.07));fc.setMatrixAt(i*2+j,M4)}));fc.instanceMatrix.needsUpdate=true;
+  tq.position.set(R,0,0);tq.material=ex.q>0?mPos:mNeg;aF.mat(ex.q>0?mPos:mNeg);
+  const E=K*ex.Q*1e-6/ex.r**2,F=E*ex.q*1e-6,lE=.5+1.3*Math.sqrt(Math.abs(E)/(K*5e-6/.0625)),lF=.5+1.3*Math.sqrt(Math.abs(F)/(K*25e-12/.0625)),dE=Math.sign(E),dF=Math.sign(F);
+  aE.set(V3(R,.55,0),V3(dE,0,0),lE);aF.set(V3(R,0,0),V3(dF,0,0),lF);
+  SP.anc={q:V3(R,0,0),eT:V3(R+dE*lE,.55,0),fT:V3(R+dF*lF,0,0),sh:SHD.clone().multiplyScalar(R),g:GD.clone().multiplyScalar(4),dE,dF};SP.dirty=true};
+ SP.labels=()=>{const o=[],A=SP.anc,Q=ex.Q*1e-6,q=ex.q*1e-6,r=ex.r,E=K*Q/r**2,V=K*Q/r,F=q*E,pt=(...a)=>SP.pt(o,...a);
+  pt('Q',V3(0,-.3,0),`<b>Q = ${sgn(ex.Q)}${Math.abs(ex.Q).toFixed(1)} μC</b>`,-20,34,(ex.Q>0?'p':'n')+' s');
+  pt('sh',A.sh,`<b>q sits on this equipotential sphere</b> (r = ${r.toFixed(2)} m): V = ${sci(V)} V at every point on it, so moving q around it takes no work`,24,-34);
+  pt('eT',A.eT,`<b>E = ${sci(Math.abs(E))} N/C</b>, crossing the sphere at 90°`,A.dE>0?20:-20,-30,'k s');
+  pt('fT',A.fT,`<b>F = qE = ${sci(Math.abs(F))} N</b>`,A.dF>0?20:-20,30,(ex.q>0?'p':'n')+' s');
+  pt('g',A.g,`<b>Gauss</b>: the same ${NL} lines pierce every sphere. Spread over 4πr², their density, E, falls as 1/r²`,-20,-24,'s',true);
+  return o};
+}
+const grf=$('grf'),GL=Layer($('grW'));
+function drawGrf(){
+ const W=grf.clientWidth,H2=grf.clientHeight;if(!W||!H2)return;
+ const m={l:52,r:16,t:28,b:30},gap=48,ph=(H2-m.t-m.b-gap)/2,r0=.2,r1=1.2,X=r=>m.l+(r-r0)/(r1-r0)*(W-m.l-m.r);
+ const tv=ex.view==='t',mul=tv?ex.q*1e-6:1,Q=ex.Q*1e-6,fT=r=>mul*K*Q/r,fB=r=>mul*K*Q/(r*r);
+ const sc=(f,y0)=>{const a=f(r0),b=f(r1);let lo=Math.min(0,a,b),hi=Math.max(0,a,b);const p=(hi-lo)*.08;if(lo<0)lo-=p;if(hi>0)hi+=p;const e=Math.floor(Math.log10(Math.max(-lo,hi)));return{y0,lo,hi,e,Y:v=>y0+ph-(v-lo)/(hi-lo)*ph}};
+ const A=sc(fT,m.t),B=sc(fB,m.t+ph+gap),nm=tv?[['U','J'],['Fᵣ','N']]:[['V','V'],['Eᵣ','N/C']];
+ let s=`<defs><clipPath id="cpT"><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${ph}"/></clipPath></defs>`;
+ [[A,nm[0]],[B,nm[1]]].forEach(([P2,n])=>{for(const v of ticks(P2.lo,P2.hi,4)){const y=P2.Y(v);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="${v===0?'var(--mut)':'var(--rule)'}"/><text x="${m.l-7}" y="${y+4}" text-anchor="end" font-size="13">${fmtT(v/10**P2.e)}</text>`}
+  s+=`<text x="${m.l}" y="${P2.y0-10}" font-weight="600">${n[0]} (${P2.e?'×10'+sup(P2.e)+' ':''}${n[1]})</text>`});
+ const xr=X(ex.r);let ar=`M${xr},${B.Y(0)}`;for(let i=0;i<=60;i++){const r=ex.r+(r1-ex.r)*i/60;ar+=`L${X(r).toFixed(1)},${B.Y(fB(r)).toFixed(1)}`}ar+=`L${X(r1)},${B.Y(0)}Z`;
+ s+=`<path d="${ar}" fill="var(--neg)" fill-opacity=".2"/>`;
+ const cv=(f,P2)=>{let d='';for(let i=0;i<=140;i++){const r=r0+(r1-r0)*i/140;d+=(i?'L':'M')+X(r).toFixed(1)+','+P2.Y(f(r)).toFixed(1)}return `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`};
+ s+=cv(fT,A)+cv(fB,B);
+ const y0=fT(ex.r),sl=-fB(ex.r),ra=Math.max(r0,ex.r-.22),rb=Math.min(r1,ex.r+.22);
+ s+=`<line clip-path="url(#cpT)" x1="${X(ra)}" y1="${A.Y(y0+sl*(ra-ex.r))}" x2="${X(rb)}" y2="${A.Y(y0+sl*(rb-ex.r))}" stroke="var(--pos)" stroke-width="2.6"/>`;
+ s+=`<line x1="${xr}" x2="${xr}" y1="${m.t}" y2="${B.y0+ph}" stroke="var(--mut)" stroke-dasharray="3 4"/><circle cx="${xr}" cy="${A.Y(y0)}" r="5.5" fill="var(--pos)"/><circle cx="${xr}" cy="${B.Y(fB(ex.r))}" r="5.5" fill="var(--neg)"/>`;
+ const xt=W<480?[.2,.6,1,1.2]:[.2,.4,.6,.8,1,1.2];xt.forEach((v,i)=>{s+=`<text x="${X(v)}" y="${B.y0+ph+20}" text-anchor="${i===xt.length-1?'end':'middle'}" font-size="13">${i===xt.length-1?'1.2 m':v.toFixed(1)}</text>`});
+ grf.innerHTML=s;
+ const up=ex.Q*(tv?ex.q:1)>0,a=tv?'U':'V',b=tv?'F':'E',xm=(ex.r+1.2)/2;
+ GL.set([{id:'t',ax:xr,ay:A.Y(y0),html:`slope here = −${b}`,dx:24,dy:up?-26:26,cls:'p s'},
+  {id:'a',ax:X(xm),ay:B.Y(fB(xm)/2),html:`this area, out to ∞, = ${a} at q`,dx:10,dy:up?-40:40,cls:'n s'},
+  {id:'c1',ax:X(1.05),ay:A.Y(fT(1.05)),html:`${a} ∝ 1/r: falls slowly`,dx:-4,dy:up?-22:22,cls:'s',opt:true},
+  {id:'c2',ax:X(.27),ay:B.Y(fB(.27)),html:`${b} ∝ 1/r²: falls fast`,dx:22,dy:up?-6:6,cls:'s',opt:true}])}
+function upEx(){
+ const Q=ex.Q*1e-6,q=ex.q*1e-6,r=ex.r,E=K*Q/r**2,V=K*Q/r,F=q*E,U=q*V;
+ $('oQ').textContent=sgn(ex.Q)+Math.abs(ex.Q).toFixed(1)+' μC';$('oq').textContent=sgn(ex.q)+Math.abs(ex.q).toFixed(1)+' μC';$('or').textContent=r.toFixed(2)+' m';
+ const kS='(8.99×10⁹)',QS=`(${sci(Q,2)})`,qS=`(${sci(q,2)})`,rS=`(${r.toFixed(2)})`,cell=(k,v,w)=>`<div class="k">${k}</div><div class="bv">${v}</div><div class="w">${w}</div>`;
+ $('rF').innerHTML=cell('<i>F</i> on <i>q</i>',sci(Math.abs(F))+' N',`<i>kQq</i>/<i>r</i>² = ${kS}${QS}${qS}/${rS}²`);
+ $('rE').innerHTML=cell('<i>E</i> where <i>q</i> sits',sci(Math.abs(E))+' N/C',`<i>kQ</i>/<i>r</i>² = ${kS}${QS}/${rS}²`);
+ $('rU').innerHTML=cell('<i>U</i> of the pair',sci(U)+' J',`<i>kQq</i>/<i>r</i> = ${kS}${QS}${qS}/${rS}`);
+ $('rV').innerHTML=cell('<i>V</i> where <i>q</i> sits',sci(V)+' V',`<i>kQ</i>/<i>r</i> = ${kS}${QS}/${rS}`);
+ const tv=ex.view==='t',a=tv?'<i>U</i>':'<i>V</i>',b=tv?'<i>F<sub>r</sub></i>':'<i>E<sub>r</sub></i>',ta=tv?U:V,tb=tv?F:E;
+ $('gcap').innerHTML=`At <i>r</i> = ${r.toFixed(2)} m: slope of ${a} = ${sci(-tb)} ${tv?'J/m':'V/m'}, so ${b} = ${sci(tb)} ${tv?'N':'N/C'}. Shaded area = ${sci(ta)} ${tv?'J':'V'} = ${a}(<i>r</i>).`;
+ space3();drawGrf()}
+const slQ=$('eQ'),slq=$('eq'),slr=$('er');
+slQ.addEventListener('input',()=>{let v=+slQ.value;if(v===0){v=ex.Q>0?-.5:.5;slQ.value=v}ex.Q=v;upEx()});
+slq.addEventListener('input',()=>{let v=+slq.value;if(v===0){v=ex.q>0?-.5:.5;slq.value=v}ex.q=v;upEx()});
+slr.addEventListener('input',()=>{ex.r=+slr.value;upEx()});
+const vwB=[$('vwF'),$('vwT')];vwB.forEach(b=>b.addEventListener('click',()=>{ex.view=b.id==='vwT'?'t':'f';press(vwB,b);upEx()}));
+
+/* =====================================================================
+   3. RULES AS PICTURES
+   ===================================================================== */
+{
+ const ar=(x1,y1,x2,y2,c='ink',w=1.8)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--${c})" stroke-width="${w}" marker-end="url(#m${c})"/>`;
+ const ch=(x,y,s,r=11)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--${s>0?'pos':'neg'})"/><text class="ns" x="${x}" y="${y+5}" text-anchor="middle" fill="#fff" font-size="${r>8?15:13}" font-weight="600">${s>0?'+':'−'}</text>`;
+ const tx=(x,y,t,a='middle',x2='')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="13" ${x2}>${t}</text>`;
+ const rad=(cx,cy)=>{let s='';for(let k=0;k<8;k++){const a=k*Math.PI/4,c=Math.cos(a),n=Math.sin(a);s+=ar((cx+c*15).toFixed(1),(cy+n*15).toFixed(1),(cx+c*40).toFixed(1),(cy+n*40).toFixed(1),'mut',1.3)}return s};
+ const R=[
+  ['A field exists with no test charge',rad(78,60)+ch(78,60,1)+tx(78,124,'E and V: already here')+`<line x1="160" y1="12" x2="160" y2="128" stroke="var(--rule)"/>`+rad(222,60)+ch(222,60,1)+ch(280,60,1,7)+ar(290,60,314,60,'pos',2.6)+tx(300,46,'F','middle','font-style="italic" font-weight="600"')+tx(240,124,'F and U: only once q is there'),'<i>E</i> and <i>V</i> describe the space around <i>Q</i>. <i>F</i> and <i>U</i> exist only once you put <i>q</i> there. Changing <i>q</i> changes <i>F</i> and <i>U</i>, never <i>E</i> or <i>V</i>.'],
+  ['Negative charges flip F, not E',ar(16,24,304,24,'mut',1.3)+ar(16,116,304,116,'mut',1.3)+tx(300,16,'E','end','font-style="italic"')+ch(80,70,1)+ar(92,70,140,70,'pos',2.6)+tx(116,56,'F on +q')+ch(240,70,-1)+ar(228,70,180,70,'neg',2.6)+tx(204,56,'F on −q'),'<b><i>F</i></b> = <i>q</i><b><i>E</i></b>. In the same field, a negative charge feels a force opposite to the field lines. The field lines themselves do not change.'],
+  ['Everything slides toward lower U',`<path d="M10,120 C90,120 120,30 160,30 C200,30 230,120 310,120" fill="none" stroke="var(--ink)" stroke-width="2"/>`+tx(160,20,'V hill around +Q')+ch(204,47,1,7)+ar(212,54,234,77,'pos',2.4)+tx(304,52,'+q rolls','end')+tx(304,68,'down V','end')+ch(116,47,-1,7)+ar(124,41,142,30,'neg',2.4)+tx(14,52,'−q climbs V','start')+tx(14,68,'(its U = qV falls)','start')+tx(160,136,'both move to lower U'),'Released from rest, any charge moves toward lower <i>U</i>. For +<i>q</i> that means lower <i>V</i>; for −<i>q</i> it means higher <i>V</i>. <i>E</i> always points from high <i>V</i> to low <i>V</i>.'],
+  ['V = 0 does not mean E = 0',`<path d="M60,52 Q160,-4 260,52 M60,68 Q160,124 260,68" fill="none" stroke="var(--mut)" stroke-width="1.2"/>`+ch(50,60,1)+ch(270,60,-1)+`<circle cx="160" cy="60" r="4" fill="var(--ink)"/>`+ar(164,60,206,60,'ink',2.4)+tx(160,44,'V = 0 here')+tx(186,82,'but E ≠ 0','middle')+tx(160,134,'midpoint of a dipole'),'Midway between +<i>Q</i> and −<i>Q</i>, each a distance <i>a</i> away, <i>V</i> = 0 but <i>E</i> = 2<i>kQ</i>/<i>a</i>², pointing toward −<i>Q</i>. The field depends on how <i>V</i> changes, not on its value.'],
+  ['E = 0 does not mean V = 0',ch(50,60,1)+ch(270,60,1)+`<circle cx="160" cy="60" r="4" fill="var(--ink)"/>`+ar(162,50,198,50,'mut',1.8)+ar(158,70,122,70,'mut',1.8)+tx(182,38,'from left Q')+tx(138,90,'from right Q')+tx(160,114,'they cancel: E = 0')+tx(160,134,'but V = kQ/a + kQ/a ≠ 0'),'Midway between two equal +<i>Q</i> charges <i>E</i> = 0, but <i>V</i> = 2<i>kQ</i>/<i>a</i>. Inside a conductor in equilibrium, <i>E</i> = 0 and <i>V</i> is constant, equal to its surface value.'],
+  ['Vectors add as arrows, scalars as numbers',`<circle cx="90" cy="96" r="3.5" fill="var(--ink)"/>`+ar(90,96,140,66,'mut',2)+ar(90,96,60,56,'mut',2)+`<path d="M140,66 L110,26 L60,56" fill="none" stroke="var(--mut)" stroke-dasharray="3 3"/>`+ar(90,96,110,26,'ink',2.6)+tx(146,76,'E₁','start')+tx(54,52,'E₂','end')+tx(116,22,'E = E₁ + E₂','start','font-weight="600"')+tx(90,128,'E, F: add arrows')+`<line x1="200" y1="12" x2="200" y2="128" stroke="var(--rule)"/>`+tx(262,56,'V = V₁ + V₂')+tx(262,78,'= 3 V + 5 V')+tx(262,100,'= 8 V')+tx(262,128,'V, U: add numbers'),'For <i>E</i> and <i>F</i>, split into <i>x</i> and <i>y</i> components and use symmetry to cancel. For <i>V</i> and <i>U</i>, add signed numbers. No angles anywhere.'],
+  ['Follow the field, lose potential',ar(14,30,306,30,'mut',1.3)+ar(14,70,306,70,'mut',1.3)+ar(14,110,306,110,'mut',1.3)+[60,130,200,270].map((x,i)=>`<line x1="${x}" y1="14" x2="${x}" y2="120" stroke="var(--ink)" stroke-dasharray="4 4"/>`+tx(x,134,(12-3*i)+' V')).join('')+tx(306,22,'E','end','font-style="italic"'),'Δ<i>V</i> = −∫<b><i>E</i></b>·d<b><i>l</i></b>. Moving along <i>E</i>, <i>V</i> drops; in a uniform field |Δ<i>V</i>| = <i>Ed</i>. The dashed equipotentials cross <i>E</i> at 90°, and moving along one takes zero work.'],
+  ['Whose work is it?',`<rect x="56" y="30" width="56" height="80" fill="var(--pos)"/><rect x="176" y="80" width="56" height="30" fill="var(--pos)"/><rect x="176" y="30" width="56" height="50" fill="var(--ink)"/>`+`<text class="ns" x="84" y="75" text-anchor="middle" fill="#fff" font-size="14">U</text><text class="ns" x="204" y="100" text-anchor="middle" fill="#fff" font-size="14">U</text><text class="ns" x="204" y="60" text-anchor="middle" fill="var(--bg)" font-size="14">K</text>`+`<line x1="40" y1="30" x2="250" y2="30" stroke="var(--mut)" stroke-dasharray="4 3"/>`+tx(84,128,'released')+tx(204,128,'later')+tx(286,56,'field does')+tx(286,74,'W = −ΔU')+tx(286,22,'K + U fixed'),'The field does <i>W</i> = −Δ<i>U</i> = −<i>q</i>Δ<i>V</i>. You, moving a charge slowly, do <i>W</i> = +Δ<i>U</i>. With only electric forces, <i>K</i>₁ + <i>qV</i>₁ = <i>K</i>₂ + <i>qV</i>₂. 1 eV = 1.60×10⁻¹⁹ J.'],
+  ['System energy counts each pair once',`<path d="M60,108 L260,108 L160,30 Z" fill="none" stroke="var(--mut)" stroke-width="1.4"/>`+ch(60,108,1)+ch(260,108,-1)+ch(160,30,1)+tx(160,128,'r₁₂')+tx(98,62,'r₁₃','end')+tx(222,62,'r₂₃','start')+tx(44,90,'q₁','end')+tx(276,90,'q₂','start')+tx(180,22,'q₃','start'),'For point charges, <i>U</i> = Σ <i>kq<sub>i</sub>q<sub>j</sub></i>/<i>r<sub>ij</sub></i> over pairs: one term per side of the triangle. Three charges give three terms, not six.']];
+ $('rulesG').innerHTML=R.map(r=>`<div class="rule"><h3>${r[0]}</h3><svg viewBox="0 0 320 140" role="img" aria-label="${r[0]}">${r[1]}</svg><p>${r[2]}</p></div>`).join('');
+}
+
+/* =====================================================================
+   4. CAPACITOR LAB
+   ===================================================================== */
+const C0={A:200,d:2,k:1,Vb:12,mode:'bat',Q:0};
+let cap={...C0},base=null,CV=null;
+function capCalc(){const C=cap.k*EPS*cap.A*1e-4/(cap.d*1e-3);let Q,V;if(cap.mode==='bat'){V=cap.Vb;Q=C*V;cap.Q=Q}else{Q=cap.Q;V=Q/C}const E=V/(cap.d*1e-3);return{C,Q,V,E,U:.5*Q*V,u:.5*cap.k*EPS*E*E,s:Q/(cap.A*1e-4),d:cap.d}}
+const ref=(()=>{const C=EPS*.02/.002;return{Q:C*12,E:6000,s:C*12/.02}})();
+let cap3=()=>{},capTick=null;
+if(HAS3D){
+ const SC=Stage($('stC'),{th:.55,ph:1.08,r:11.8,tgt:[0,-.8,0]});
+ const mPos=mat('MeshLambertMaterial','pos'),mNeg=mat('MeshLambertMaterial','neg'),mInk=mat('MeshLambertMaterial','ink');
+ const mInkF=mat('MeshLambertMaterial','ink',{transparent:true,opacity:.25}),mPosS=mat('MeshLambertMaterial','pos',{transparent:true,opacity:.7}),mNegS=mat('MeshLambertMaterial','neg',{transparent:true,opacity:.7});
+ const mNegP=mat('MeshLambertMaterial','neg',{transparent:true,opacity:.5}),pL=new THREE.Mesh(BOX,mPos),pR=new THREE.Mesh(BOX,mNegP);
+ const qP=new THREE.InstancedMesh(SPH,mPos,800),qN=new THREE.InstancedMesh(SPH,mNeg,800),bP=new THREE.InstancedMesh(SPH,mPosS,700),bN=new THREE.InstancedMesh(SPH,mNegS,700);
+ const fGeo=new THREE.BufferGeometry(),fLn=new THREE.LineSegments(fGeo,mat('LineBasicMaterial','ink',{transparent:true,opacity:.55})),fCn=new THREE.InstancedMesh(CONE,mInk,260);
+ const mPl=mat('MeshBasicMaterial','mut',{transparent:true,opacity:.09,depthWrite:false,side:THREE.DoubleSide}),lPl=mat('LineDashedMaterial','mut',{dashSize:.12,gapSize:.08});
+ const pg=new THREE.PlaneGeometry(1,1);pg.rotateY(Math.PI/2);
+ const eqP=[0,1,2].map(()=>new THREE.Mesh(pg,mPl)),eqE=[0,1,2].map(()=>{const l=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([V3(0,-.5,-.5),V3(0,.5,-.5),V3(0,.5,.5),V3(0,-.5,.5)]),lPl);l.computeLineDistances();return l});
+ const mDi=mat('MeshLambertMaterial','neg',{transparent:true,opacity:.15,depthWrite:false}),diel=new THREE.Mesh(BOX,mDi),wires=new THREE.Group();
+ SC.scene.add(pL,pR,qP,qN,bP,bN,fLn,fCn,diel,wires,...eqP,...eqE);
+ const QX=new THREE.Quaternion().setFromUnitVectors(UP,V3(1,0,0));let G3={s:3.2,g:.78,yb:-2.8};
+ cap3=v=>{const s=3.2*Math.sqrt(cap.A/200),g=.9+(cap.d-1)/9*3.1,g2=g/2,s2=s/2,iso=cap.mode==='iso';
+  pL.scale.set(.09,s,s);pL.position.set(-g2-.045,0,0);pR.scale.set(.09,s,s);pR.position.set(g2+.045,0,0);
+  const grid=(im,x,sp,r,max)=>{const n=Math.max(1,Math.min(max,Math.floor(s/sp)));let k=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++){M4.compose(P3.set(x,-s2+(i+.5)*s/n,-s2+(j+.5)*s/n),Q0,S3.setScalar(r));im.setMatrixAt(k++,M4)}im.count=k;im.instanceMatrix.needsUpdate=true};
+  const sp=clamp(.42*Math.sqrt(ref.s/v.s),.16,1.4);grid(qP,-g2+.02,sp,.05,26);grid(qN,g2-.02,sp,.05,26);
+  const kk=cap.k>1.001;diel.visible=bP.visible=bN.visible=kk;
+  if(kk){diel.scale.set(g*.94,s*.97,s*.97);mDi.opacity=.08+.22*(cap.k-1)/7;const sb=v.s*(1-1/cap.k),sp2=clamp(.42*Math.sqrt(ref.s/sb),.18,1.6);grid(bN,-g*.47+.06,sp2,.032,24);grid(bP,g*.47-.06,sp2,.032,24)}
+  const fs=clamp(.6*Math.sqrt(ref.E/v.E),.3,1.7),m=Math.max(1,Math.min(14,Math.floor(s/fs))),fl=[];let k=0;
+  for(let i=0;i<m;i++)for(let j=0;j<m;j++){const y=-s2+(i+.5)*s/m,z=-s2+(j+.5)*s/m;fl.push(-g2+.07,y,z,g2-.07,y,z);M4.compose(P3.set(.05,y,z),QX,S3.set(.055,.16,.055));fCn.setMatrixAt(k++,M4)}
+  fCn.count=k;fCn.instanceMatrix.needsUpdate=true;fGeo.setAttribute('position',new THREE.Float32BufferAttribute(fl,3));fGeo.computeBoundingSphere();
+  [.25,.5,.75].forEach((f,i)=>{const x=-g2+g*f;eqP[i].position.set(x,0,0);eqP[i].scale.set(1,s,s);eqE[i].position.set(x,0,0);eqE[i].scale.set(1,s,s)});
+  wires.clear();const yb=-s2-1.15,xl=-g2-.045,xr=g2+.045,W=(a,b)=>wires.add(wire(a,b,.028,mInk));
+  W(V3(xl,-s2,0),V3(xl,yb,0));W(V3(xr,-s2,0),V3(xr,yb,0));
+  if(iso){W(V3(xl,yb,0),V3(-.62,yb,0));W(V3(xr,yb,0),V3(.62,yb,0));[-.62,.62].forEach(x=>{const t=new THREE.Mesh(SPH,mInk);t.scale.setScalar(.065);t.position.set(x,yb,0);wires.add(t)})}
+  else{W(V3(xl,yb,0),V3(-.1,yb,0));W(V3(xr,yb,0),V3(.1,yb,0))}
+  const bm=iso?mInkF:mInk,b1=new THREE.Mesh(BOX,bm),b2=new THREE.Mesh(BOX,bm);b1.scale.set(.04,.64,.64);b1.position.set(-.1,yb,0);b2.scale.set(.11,.34,.34);b2.position.set(.1,yb,0);wires.add(b1,b2);
+  G3={s,g,yb};SC.dirty=true};
+ SC.labels=()=>{const v=CV,o=[],{s,g,yb}=G3,s2=s/2,g2=g/2,pt=(...a)=>SC.pt(o,...a),iso=cap.mode==='iso';
+  pt('qp',V3(-g2-.05,s2*.55,s2),`<b>+Q = ${si(v.Q,'C')}</b> on the inner face`,-30,-24,'p s');
+  pt('qn',V3(g2+.05,s2*.5,s2*.3),`<b>−Q = −${si(v.Q,'C')}</b>`,34,-6,'n s');
+  pt('E',V3(.05,-s2*.62,s2*.82),`<b>E = ${si(v.E,'V/m')}</b>, uniform in the gap (σ/κε₀ = V/d)`,40,34,'k s');
+  pt('eq',V3(-g2+g*.75,s2,-s2*.35),`<b>Equipotential planes</b> at ${f2(v.V*.75)}, ${f2(v.V*.5)} and ${f2(v.V*.25)} V: V drops evenly across the gap`,26,-34,'s',true);
+  if(cap.k>1.001)pt('k',V3(0,-s2*.2,s2*.97),`<b>Dielectric κ = ${cap.k.toFixed(1)}</b>: its bound charges (small dots) cancel part of E`,-46,44,'s');
+  else pt('out',V3(-g2-1.35,-s2*.2,0),'<b>Outside</b>: the fields of the two sheets cancel, E ≈ 0',-12,34,'s',true);
+  pt('d',V3(0,-s2-.05,s2),`d = ${cap.d.toFixed(1)} mm`,0,24,'s');
+  pt('bat',V3(0,yb-.3,0),iso?'<b>Disconnected</b>: the charge on the plates is trapped':`<b>Battery holds V = ${cap.Vb} V</b>`,64,22,'s');
+  return o};
+ SC.tick=t=>capTick?capTick(t):false;
+}
+const vx=$('vx'),vq=$('vq'),VXL=Layer($('vxW')),VQL=Layer($('vqW'));
+function axes(m,xlo,xhi,ylo,yhi,xl,yl,W,H2,xu,yu){
+ const X=x=>m.l+(x-xlo)/(xhi-xlo)*(W-m.l-m.r),Y=y=>H2-m.b-(y-ylo)/(yhi-ylo)*(H2-m.t-m.b);let s='';const fy=pref(yhi),fx=pref(xhi);
+ for(const t of ticks(ylo,yhi,3))s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t===0?'var(--mut)':'var(--rule)'}"/><text x="${m.l-6}" y="${Y(t)+4}" text-anchor="end" font-size="13">${fmtT(t/fy[0])}</text>`;
+ const xt=ticks(xlo,xhi,3);xt.forEach((t,i)=>{s+=`<text x="${X(t)}" y="${H2-m.b+18}" text-anchor="${i===xt.length-1&&X(t)>W-m.r-24?'end':'middle'}" font-size="13">${fmtT(t/fx[0])}</text>`});
+ s+=`<text x="${m.l}" y="${m.t-9}" font-weight="600">${yl} (${fy[1]}${yu})</text><text x="${W-m.r}" y="${m.t-9}" text-anchor="end" font-size="13" fill="var(--mut)">${xl} (${fx[1]}${xu})</text>`;return{X,Y,s}}
+function drawVx(v){const W=vx.clientWidth,H2=vx.clientHeight;if(!W||!H2)return;
+ const m={l:44,r:14,t:28,b:28},dm=Math.max(v.d,base.d)*1e-3,Vm=Math.max(v.V,base.V)*1.18,a=axes(m,0,dm,0,Vm,'x from + plate','V',W,H2,'m','V');
+ vx.innerHTML=a.s+`<line x1="${a.X(0)}" y1="${a.Y(base.V)}" x2="${a.X(base.d*1e-3)}" y2="${a.Y(0)}" stroke="var(--mut)" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="${a.X(0)}" y1="${a.Y(v.V)}" x2="${a.X(v.d*1e-3)}" y2="${a.Y(0)}" stroke="var(--pos)" stroke-width="2.8"/><circle cx="${a.X(0)}" cy="${a.Y(v.V)}" r="4.5" fill="var(--pos)"/>`;
+ const mx=v.d*1e-3/2;VXL.set([{id:'s',ax:a.X(mx),ay:a.Y(v.V/2),html:`slope = −E = −${si(v.E,'V/m')}`,dx:18,dy:-24,cls:'p s'},{id:'b',ax:a.X(base.d*1e-3*.8),ay:a.Y(base.V*.2),html:'dashed: baseline',dx:-6,dy:-30,cls:'s',nl:false,opt:true,hide:Math.abs(base.V-v.V)<1e-9&&base.d===v.d}])}
+function drawVq(v){const W=vq.clientWidth,H2=vq.clientHeight;if(!W||!H2)return;
+ const m={l:44,r:14,t:28,b:28},Qm=Math.max(v.Q,base.Q)*1.18,Vm=Math.max(v.V,base.V)*1.18,a=axes(m,0,Qm,0,Vm,'charge q','V',W,H2,'C','V');
+ vq.innerHTML=a.s+`<path d="M${a.X(0)},${a.Y(0)}L${a.X(v.Q)},${a.Y(v.V)}L${a.X(v.Q)},${a.Y(0)}Z" fill="var(--pos)" fill-opacity=".18"/><line x1="${a.X(0)}" y1="${a.Y(0)}" x2="${a.X(base.Q)}" y2="${a.Y(base.V)}" stroke="var(--mut)" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="${a.X(0)}" y1="${a.Y(0)}" x2="${a.X(v.Q)}" y2="${a.Y(v.V)}" stroke="var(--pos)" stroke-width="2.8"/>`;
+ VQL.set([{id:'u',ax:a.X(v.Q*.68),ay:a.Y(v.V*.17),html:`shaded area = ½QV = U = ${si(v.U,'J')}`,dx:0,dy:0,cls:'p s',nl:true},{id:'c',ax:a.X(v.Q*.3),ay:a.Y(v.V*.3),html:'slope = 1/C',dx:-8,dy:-30,cls:'s'}])}
+function ratio(a,b){if(!b)return'';const r=a/b;if(Math.abs(r-1)<.005)return'same';return `<span class="${r>1?'up':'dn'}">${r>1?'↑':'↓'} ×${r<.1?r.toPrecision(2):r.toFixed(2)}</span>`}
+function syncCap(){$('cA').value=cap.A;$('cd').value=cap.d;$('ck').value=cap.k;$('cV').value=cap.Vb;press(cmB,cap.mode==='iso'?cmB[1]:cmB[0])}
+function upCap(){
+ const v=capCalc(),iso=cap.mode==='iso';if(!base)base={...v};CV=v;
+ $('oA').textContent=cap.A+' cm²';$('od').textContent=cap.d.toFixed(1)+' mm';$('ok').textContent=cap.k.toFixed(1);$('oV').textContent=cap.Vb+' V';
+ $('cV').disabled=iso;$('rowV').style.opacity=iso?.55:1;
+ const rows=[['Capacitance <i>C</i>','κε₀<i>A</i>/<i>d</i>',si(v.C,'F'),'C'],['Charge <i>Q</i>',iso?'trapped, fixed':'<i>CV</i>₀',si(v.Q,'C'),'Q'],['Voltage <i>V</i>',iso?'<i>Q</i>/<i>C</i>':'= <i>V</i>₀, fixed',si(v.V,'V'),'V'],['Field <i>E</i>','<i>V</i>/<i>d</i>',si(v.E,'V/m'),'E'],['Energy <i>U</i>','½<i>CV</i>² = <i>Q</i>²/2<i>C</i>',si(v.U,'J'),'U'],['Energy density <i>u</i>','½κε₀<i>E</i>²',si(v.u,'J/m³'),'u'],['Surface charge σ','<i>Q</i>/<i>A</i>',si(v.s,'C/m²'),'s']];
+ $('ctb').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td><td class="num">${ratio(v[r[3]],base[r[3]])}</td></tr>`).join('');
+ labelStacks();cap3(v);drawVx(v);drawVq(v)}
+const STORY={
+ dV:(b,v)=>`<b>Double d, battery connected.</b> The battery holds V at ${si(v.V,'V')}. Twice the gap halves C, so the plates hold half the charge: Q falls from ${si(b.Q,'C')} to ${si(v.Q,'C')}, flowing back into the battery. Fewer charges, fewer field lines: E = V/d halves to ${si(v.E,'V/m')}. U = ½CV² halves to ${si(v.U,'J')}.`,
+ dQ:(b,v)=>`<b>Double d, disconnected.</b> Q is trapped at ${si(v.Q,'C')}, so the charge density and the density of field lines stay put: E stays ${si(v.E,'V/m')}. That same field now spans twice the distance, so V = Ed doubles to ${si(v.V,'V')}. U = Q²/2C doubles to ${si(v.U,'J')}: the extra energy is the work you did pulling the attracting plates apart.`,
+ kV:(b,v)=>`<b>Insert κ = 3, battery connected.</b> Bound charges in the slab cancel part of the field, so the battery pushes more charge on to keep V at ${si(v.V,'V')}: Q triples to ${si(v.Q,'C')}. E = V/d ends where it started, ${si(v.E,'V/m')}. C and U = ½CV² both triple.`,
+ kQ:(b,v)=>`<b>Insert κ = 3, disconnected.</b> Q is trapped. The bound charges cancel two thirds of the field, so E drops to E₀/κ = ${si(v.E,'V/m')} (fewer arrows) and V = Ed drops to ${si(v.V,'V')}. C triples and U = Q²/2C falls to a third, ${si(v.U,'J')}: the field pulls the slab in and does that work.`};
+$('cstory').innerHTML='Pick a classic move above. The plates, charges and field arrows change in front of you, and this box explains why, with the numbers.';
+let tw=null;
+function runMove(kind){cap={...C0};capCalc();if(kind[1]==='Q')cap.mode='iso';base={...capCalc()};syncCap();upCap();
+ const key=kind[0]==='d'?'d':'k',to=key==='d'?4:3;
+ $('cstory').innerHTML=`<b>${kind[0]==='d'?'Pulling the plates apart':'Sliding in the dielectric'}…</b>`;
+ if(RM||!HAS3D){cap[key]=to;syncCap();upCap();$('cstory').innerHTML=STORY[kind](base,CV);return}
+ tw={key,from:cap[key],to,t0:performance.now(),kind}}
+capTick=t=>{if(!tw)return false;const u=Math.min(1,(t-tw.t0)/1500),e=u<.5?2*u*u:1-((-2*u+2)**2)/2;cap[tw.key]=tw.from+(tw.to-tw.from)*e;syncCap();upCap();if(u>=1){const k=tw.kind;tw=null;$('cstory').innerHTML=STORY[k](base,CV)}return true};
+document.querySelectorAll('.mv button').forEach(b=>b.addEventListener('click',()=>runMove(b.dataset.mv)));
+const cmB=[$('cmB'),$('cmI')];
+cmB.forEach(b=>b.addEventListener('click',()=>{tw=null;cap.mode=b.id==='cmI'?'iso':'bat';press(cmB,b);upCap()}));
+[['cA','A'],['cd','d'],['ck','k'],['cV','Vb']].forEach(([id,k])=>{const el=$(id);el.addEventListener('input',()=>{tw=null;cap[k]=+el.value;upCap()})});
+document.querySelectorAll('.kp button').forEach(b=>b.addEventListener('click',()=>{tw=null;cap.k=+b.dataset.k;$('ck').value=cap.k;upCap()}));
+$('cbase').addEventListener('click',()=>{base={...capCalc()};upCap()});
+$('creset').addEventListener('click',()=>{tw=null;cap={...C0};syncCap();base={...capCalc()};upCap();$('cstory').innerHTML='Reset. Pick a classic move above, or change things yourself and compare with the baseline.'});
+
+/* =====================================================================
+   5. GAUSS -> C, STEP BY STEP
+   ===================================================================== */
+const G={k:'coax',st:1};
+const GTX={
+ plates:{t:['+Q spreads on the inner face of one plate, −Q on the other: σ = Q/A','Gauss pillbox, one end in the metal (E = 0), one in the gap: E·A = σA/ε₀, so E = σ/ε₀ = Q/(ε₀A)','Walk across the gap: |ΔV| = ∫E dx = Ed = Qd/(ε₀A)','C = Q/|ΔV| = ε₀A/d. Q cancels.'],
+  p:['Put +<i>Q</i> on one plate and −<i>Q</i> on the other. The charges attract, so they sit on the inner faces with density σ = <i>Q</i>/<i>A</i>.','Gauss: a small pillbox with one face inside the metal (where <i>E</i> = 0) and one face in the gap. Only the gap face has flux: <i>EA</i><sub>box</sub> = σ<i>A</i><sub>box</sub>/ε₀, so <i>E</i> = σ/ε₀, uniform.','Integrate across the gap: |Δ<i>V</i>| = ∫<i>E</i> d<i>x</i> = <i>Ed</i> = <i>Qd</i>/(ε₀<i>A</i>).','Divide: <i>C</i> = <i>Q</i>/|Δ<i>V</i>| = ε₀<i>A</i>/<i>d</i>. Bigger plates or a smaller gap mean more capacitance.']},
+ coax:{t:['+Q on the inner rod (radius a), −Q on the outer tube (radius b)','Gaussian cylinder of radius r: E·2πrL = Q/ε₀','Integrate from a to b: |ΔV| = (Q/2πε₀L) ln(b/a)','C = 2πε₀L / ln(b/a)'],
+  p:['Put +<i>Q</i> on the inner rod (radius <i>a</i>) and −<i>Q</i> on the outer tube (radius <i>b</i>), both of length <i>L</i>.','Gauss: a cylinder of radius <i>r</i> between them. Flux leaves only through its curved side: <i>E</i>(2π<i>rL</i>) = <i>Q</i>/ε₀, so <i>E</i> = <i>Q</i>/(2πε₀<i>Lr</i>), falling as 1/<i>r</i>.','Integrate along a radius from rod to tube: |Δ<i>V</i>| = ∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>Q</i>/(2πε₀<i>Lr</i>) d<i>r</i> = <i>Q</i> ln(<i>b</i>/<i>a</i>)/(2πε₀<i>L</i>).','Divide: <i>C</i> = 2πε₀<i>L</i>/ln(<i>b</i>/<i>a</i>). Longer cable, more capacitance; capacitance per length depends only on <i>b</i>/<i>a</i>.']},
+ sphere:{t:['+Q on the inner ball (radius a), −Q on the shell (radius b)','Gaussian sphere of radius r: E·4πr² = Q/ε₀, so E = kQ/r²','Integrate from a to b: |ΔV| = kQ(1/a − 1/b)','C = 4πε₀ab/(b − a)'],
+  p:['Put +<i>Q</i> on the inner ball (radius <i>a</i>) and −<i>Q</i> on the outer shell (radius <i>b</i>).','Gauss: a sphere of radius <i>r</i> between them. <i>E</i>(4π<i>r</i>²) = <i>Q</i>/ε₀, so <i>E</i> = <i>kQ</i>/<i>r</i>², exactly like a point charge.','Integrate from ball to shell: |Δ<i>V</i>| = ∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>kQ</i>/<i>r</i>² d<i>r</i> = <i>kQ</i>(1/<i>a</i> − 1/<i>b</i>).','Divide: <i>C</i> = 4πε₀<i>ab</i>/(<i>b</i> − <i>a</i>). Let <i>b</i> → ∞ for an isolated sphere: <i>C</i> = 4πε₀<i>a</i>.']}};
+let gauss3=()=>{};
+if(HAS3D){
+ const SGs=Stage($('stG'),{th:.75,ph:1.12,r:11.5,tgt:[0,0,0]});
+ const mPos=mat('MeshLambertMaterial','pos'),mNeg=mat('MeshLambertMaterial','neg'),mInk=mat('MeshLambertMaterial','ink'),mMut=mat('MeshLambertMaterial','mut');
+ const mNegT=mat('MeshLambertMaterial','neg',{transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false});
+ const mGau=mat('MeshBasicMaterial','ink',{wireframe:true,transparent:true,opacity:.4}),lMut=mat('LineBasicMaterial','mut',{transparent:true,opacity:.75});
+ const grp=new THREE.Group();SGs.scene.add(grp);let A={};
+ const field=(pairs)=>{const p=[],cn=new THREE.InstancedMesh(CONE,mMut,pairs.length);pairs.forEach(([a,b],i)=>{p.push(a.x,a.y,a.z,b.x,b.y,b.z);const d=b.clone().sub(a);M4.compose(a.clone().addScaledVector(d,.62),new THREE.Quaternion().setFromUnitVectors(UP,d.normalize()),S3.set(.06,.17,.06));cn.setMatrixAt(i,M4)});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));const L=new THREE.Group();L.add(new THREE.LineSegments(g,lMut),cn);return L};
+ const add=(o,part)=>{o.userData.part=part;grp.add(o);return o};
+ const build=()=>{grp.clear();A={};
+  if(G.k==='plates'){const s=3.6,g=1.8;
+   const a=new THREE.Mesh(BOX,mPos);a.scale.set(.3,s,s);a.position.x=-g/2-.15;add(a,1);const b=new THREE.Mesh(BOX,mNegT);b.scale.set(.3,s,s);b.position.x=g/2+.15;add(b,1);
+   const pr=[];for(const y of [-1.2,-.4,.4,1.2])for(const z of [-1.2,-.4,.4,1.2])pr.push([V3(-g/2+.05,y,z),V3(g/2-.05,y,z)]);add(field(pr),2);
+   const gb=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.5,20,1),mGau);gb.rotation.z=Math.PI/2;gb.position.set(-g/2,.4,.8);add(gb,2);
+   add(wire(V3(-g/2,-1.55,1.55),V3(g/2-.12,-1.55,1.55),.04,mInk),3);const hd=new THREE.Mesh(CONE,mInk);hd.scale.set(.1,.22,.1);hd.quaternion.setFromUnitVectors(UP,V3(1,0,0));hd.position.set(g/2-.05,-1.55,1.55);add(hd,3);
+   A={1:V3(-g/2-.15,s/2*.7,s/2),2:V3(-g/2,.85,.8),3:V3(0,-1.55,1.55),4:V3(g/2+.06,s/2*.75,s/2*.4)}}
+  else if(G.k==='coax'){const L=5,ra=.42,rb=1.9,tm=.53,w=.55*Math.PI,dv=V3(0,Math.sin(tm),Math.cos(tm));
+   const a=new THREE.Mesh(new THREE.CylinderGeometry(ra,ra,L,32),mPos);a.rotation.z=Math.PI/2;add(a,1);
+   const b=new THREE.Mesh(new THREE.CylinderGeometry(rb,rb,L,64,1,true,tm+w/2,2*Math.PI-w),mNegT);b.rotation.z=Math.PI/2;add(b,1);
+   const pr=[];for(const x of [-1.8,-.6,.6,1.8])for(let k=0;k<8;k++){const t=k*Math.PI/4+.2,d=V3(0,Math.sin(t),Math.cos(t));pr.push([V3(x,0,0).addScaledVector(d,ra+.06),V3(x,0,0).addScaledVector(d,rb-.06)])}add(field(pr),2);
+   const gc=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.15,3,28,3,true),mGau);gc.rotation.z=Math.PI/2;add(gc,2);
+   add(wire(V3(2.15,0,0).addScaledVector(dv,ra),V3(2.15,0,0).addScaledVector(dv,rb-.2),.04,mInk),3);const hd=new THREE.Mesh(CONE,mInk);hd.scale.set(.1,.22,.1);hd.quaternion.setFromUnitVectors(UP,dv);hd.position.copy(V3(2.15,0,0).addScaledVector(dv,rb-.1));add(hd,3);
+   A={1:V3(-2.5,ra,0),2:V3(-.6,0,0).addScaledVector(V3(0,.94,.34),1.15),3:V3(2.15,0,0).addScaledVector(dv,(ra+rb)/2),4:V3(1.2,0,0).addScaledVector(dv,rb),a:V3(2.5,ra*.7,ra*.7),b:V3(2.5,0,0).addScaledVector(V3(0,-.7,-.7),rb)}}
+  else{const ra=.6,rb=2.1,pm=2.32,w=.55*Math.PI,dv=V3(.64,.36,.68).normalize();
+   const a=new THREE.Mesh(new THREE.SphereGeometry(ra,32,20),mPos);add(a,1);
+   const b=new THREE.Mesh(new THREE.SphereGeometry(rb,64,40,pm+w/2,2*Math.PI-w),mNegT);add(b,1);
+   const pr=[];for(let i=0;i<22;i++){const y=1-2*(i+.5)/22,r=Math.sqrt(1-y*y),t=i*2.399963,d=V3(Math.cos(t)*r,y,Math.sin(t)*r);pr.push([d.clone().multiplyScalar(ra+.06),d.clone().multiplyScalar(rb-.06)])}add(field(pr),2);
+   add(new THREE.Mesh(new THREE.SphereGeometry(1.3,20,14),mGau),2);
+   add(wire(dv.clone().multiplyScalar(ra),dv.clone().multiplyScalar(rb-.2),.04,mInk),3);const hd=new THREE.Mesh(CONE,mInk);hd.scale.set(.1,.22,.1);hd.quaternion.setFromUnitVectors(UP,dv);hd.position.copy(dv.clone().multiplyScalar(rb-.1));add(hd,3);
+   A={1:V3(0,ra,0),2:V3(-.4,.9,.3).normalize().multiplyScalar(1.3),3:dv.clone().multiplyScalar((ra+rb)/2),4:V3(-.3,.85,-.4).normalize().multiplyScalar(rb),a:V3(-ra*.7,-ra*.7,0),b:V3(-.5,-.7,-.5).normalize().multiplyScalar(rb)}}};
+ G.view=SGs.view;gauss3=full=>{if(full)build();grp.children.forEach(o=>{o.visible=o.userData.part<=G.st});SGs.dirty=true};
+ SGs.labels=()=>{const o=[],pt=(...a)=>SGs.pt(o,...a),t=GTX[G.k].t;
+  pt('st',A[G.st],`<b>${G.st}.</b> ${t[G.st-1]}`,G.st===4?30:-30,G.st===3?40:-40,'big '+(G.st===1?'p':'k'));
+  if(A.a)pt('a',A.a,'a',14,10,'s');if(A.b)pt('b',A.b,'b',-14,14,'s');return o};
+}
+const gkB=[...$('gk').querySelectorAll('button')];
+function upG(full){const d=GTX[G.k];$('gsteps').innerHTML=d.p.map((p,i)=>`<li class="${i+1===G.st?'on':''}" ${i+1===G.st?'aria-current="step"':''}>${p}</li>`).join('');$('gprev').disabled=G.st===1;$('gnext').disabled=G.st===4;gauss3(full)}
+gkB.forEach(b=>b.addEventListener('click',()=>{G.k=b.dataset.g;press(gkB,b);G.st=1;if(G.view)G.k==='plates'?G.view(.5,1.08,11):G.view(.75,1.12,11.5);upG(true)}));
+$('gprev').addEventListener('click',()=>{if(G.st>1){G.st--;upG(false)}});$('gnext').addEventListener('click',()=>{if(G.st<4){G.st++;upG(false)}});
+
+/* =====================================================================
+   6. SERIES AND PARALLEL
+   ===================================================================== */
+const co={C1:2,C2:6,e:12,t:'s'},cos=$('cos'),COL=Layer($('cofW'));
+function coCalc(){const{C1,C2,e}=co;if(co.t==='s'){const Ce=C1*C2/(C1+C2),Q=Ce*e;return{Ce,Q1:Q,Q2:Q,V1:Q/C1,V2:Q/C2,Q}}const Ce=C1+C2;return{Ce,Q1:C1*e,Q2:C2*e,V1:e,V2:e,Q:Ce*e}}
+function drawCo(r){const W=cos.clientWidth,H2=cos.clientHeight;if(!W||!H2)return;
+ const L=Math.max(34,W*.1),R=W-30,T=co.t==='s'?58:40,B=H2-48,mid=(T+B)/2;let s='';const ln=d=>`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
+ const marks=(x,y,n,ch,vert)=>{let t='';for(let i=0;i<n;i++){const o=(i-(n-1)/2)*10;t+=`<text class="ns" x="${vert?x:x+o}" y="${(vert?y+o:y)+4.5}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--${ch>0?'pos':'neg'})">${ch>0?'+':'−'}</text>`}return t};
+ s+=ln(`M${L},${T}V${mid-6}M${L},${mid+6}V${B}`)+`<line x1="${L-16}" x2="${L+16}" y1="${mid-6}" y2="${mid-6}" stroke="var(--ink)" stroke-width="2"/><line x1="${L-8}" x2="${L+8}" y1="${mid+6}" y2="${mid+6}" stroke="var(--ink)" stroke-width="4"/>`;
+ s+=`<text x="${Math.max(6,L-24)}" y="${H2-14}">ε = ${co.e} V</text>`;
+ const nQ=q=>clamp(Math.round(q/12),1,4);
+ const lab=(x,y,i,an)=>{const Q=i===1?r.Q1:r.Q2,V=i===1?r.V1:r.V2,C=i===1?co.C1:co.C2;return [`C${i===1?'₁':'₂'} = ${f2(C)} μF`,`Q = ${f2(Q)} μC`,`V = ${f2(V)} V`].map((t,j)=>`<text x="${x}" y="${y+j*18}" text-anchor="${an}"${j===0?' font-weight="600"':''}>${t}</text>`).join('')};
+ const cl=[];
+ if(co.t==='s'){const c1=L+(R-L)*.36,c2=L+(R-L)*.74;
+  s+=`<rect x="${c1+2}" y="${T-26}" width="${c2-c1-4}" height="52" rx="8" fill="none" stroke="var(--mut)" stroke-dasharray="5 4"/>`;
+  s+=ln(`M${L},${T}H${c1-6}M${c1+6},${T}H${c2-6}M${c2+6},${T}H${R}V${B}H${L}`);
+  for(const [c,q] of [[c1,r.Q1],[c2,r.Q2]])s+=`<line x1="${c-6}" x2="${c-6}" y1="${T-16}" y2="${T+16}" stroke="var(--pos)" stroke-width="3"/><line x1="${c+6}" x2="${c+6}" y1="${T-16}" y2="${T+16}" stroke="var(--neg)" stroke-width="3"/>`+marks(c-15,T,nQ(q),1,true)+marks(c+15,T,nQ(q),-1,true);
+  s+=lab(c1,T+44,1,'middle')+lab(c2,T+44,2,'middle');
+  cl.push({id:'iso',ax:(c1+c2)/2,ay:T+26,html:'<b>Isolated middle piece</b>, net charge 0: the −Q on one end forces +Q on the other, so both capacitors carry the same Q',dx:0,dy:84,cls:'k s'})}
+ else{const b1=L+(R-L)*.45,b2=R;
+  s+=ln(`M${L},${T}H${R}M${L},${B}H${R}`);
+  for(const [b,q] of [[b1,r.Q1],[b2,r.Q2]])s+=ln(`M${b},${T}V${mid-6}M${b},${mid+6}V${B}`)+`<line x1="${b-16}" x2="${b+16}" y1="${mid-6}" y2="${mid-6}" stroke="var(--pos)" stroke-width="3"/><line x1="${b-16}" x2="${b+16}" y1="${mid+6}" y2="${mid+6}" stroke="var(--neg)" stroke-width="3"/>`+marks(b,mid-16,nQ(q),1,false)+marks(b,mid+21,nQ(q),-1,false);
+  s+=lab(b1-24,mid-14,1,'end')+lab(b2-24,mid-14,2,'end');
+  cl.push({id:'iso',ax:(b1+b2)/2,ay:B,html:'<b>Both branches</b> connect straight across the battery: same V. The bigger C stores more charge',dx:0,dy:-16,cls:'k s'})}
+ cos.innerHTML=s;COL.set(cl)}
+function upCo(){const r=coCalc();$('o1').textContent=f2(co.C1)+' μF';$('o2').textContent=f2(co.C2)+' μF';$('oe').textContent=co.e+' V';
+ const U=(C,V)=>f2(.5*C*V*V)+' μJ';
+ $('cotb').innerHTML=`<tr><td>C₁</td><td class="num">${f2(co.C1)} μF</td><td class="num">${f2(r.Q1)} μC</td><td class="num">${f2(r.V1)} V</td><td class="num">${U(co.C1,r.V1)}</td></tr><tr><td>C₂</td><td class="num">${f2(co.C2)} μF</td><td class="num">${f2(r.Q2)} μC</td><td class="num">${f2(r.V2)} V</td><td class="num">${U(co.C2,r.V2)}</td></tr><tr><td><b>Equivalent</b></td><td class="num"><b>${f2(r.Ce)} μF</b></td><td class="num">${f2(r.Q)} μC</td><td class="num">${co.e} V</td><td class="num">${U(r.Ce,co.e)}</td></tr>`;
+ $('cocap').innerHTML=co.t==='s'?`Series: 1/<i>C</i><sub>eq</sub> = 1/${f2(co.C1)} + 1/${f2(co.C2)}, so <i>C</i><sub>eq</sub> = ${f2(r.Ce)} μF, smaller than either. Voltages ${f2(r.V1)} V + ${f2(r.V2)} V add to ${co.e} V; the smaller capacitor takes the bigger share.`:`Parallel: <i>C</i><sub>eq</sub> = ${f2(co.C1)} + ${f2(co.C2)} = ${f2(r.Ce)} μF, bigger than either. Both see ${co.e} V, and the charges ${f2(r.Q1)} μC + ${f2(r.Q2)} μC add to ${f2(r.Q)} μC.`;
+ drawCo(r)}
+const coB=[$('coS'),$('coP')];coB.forEach(b=>b.addEventListener('click',()=>{co.t=b.id==='coP'?'p':'s';press(coB,b);upCo()}));
+[['c1','C1'],['c2','C2'],['ce','e']].forEach(([id,k])=>{const el=$(id);el.addEventListener('input',()=>{co[k]=+el.value;upCo()})});
+
+/* =====================================================================
+   7. RC CIRCUITS
+   ===================================================================== */
+const rc={R:10,C:100,e:9,m:'c',t:1,play:false},rcs=$('rcs'),rcc=$('rcc'),RCL=Layer($('rcfW')),RCC=Layer($('rccW'));
+const rcV=()=>{const tau=rc.R*rc.C*1e-3,ch=rc.m==='c',x=rc.t,Qm=rc.C*rc.e,I0=rc.e/rc.R,e=Math.exp(-x),q=ch?Qm*(1-e):Qm*e,I=I0*e;return{tau,ch,x,Qm,I0,q,I,Vc:q/rc.C,Vr:I*rc.R}};
+let rcG=null;const dotsG=document.createElementNS(NS,'g');
+function drawRcc(v){const W=rcc.clientWidth,H2=rcc.clientHeight;if(!W||!H2)return;
+ const L=Math.max(40,W*.12),R=W-Math.max(44,W*.13),T=50,B=H2-58,mid=(T+B)/2,rx=(L+R)/2,w='stroke="var(--ink)" stroke-width="2" fill="none"';let s='';
+ if(v.ch)s+=`<path d="M${L},${B}V${mid+7}M${L},${mid-7}V${T}" ${w}/><line x1="${L-16}" x2="${L+16}" y1="${mid-7}" y2="${mid-7}" stroke="var(--ink)" stroke-width="2"/><line x1="${L-8}" x2="${L+8}" y1="${mid+7}" y2="${mid+7}" stroke="var(--ink)" stroke-width="4.5"/><text x="${L+22}" y="${mid+5}">ε = ${rc.e} V</text>`;
+ else s+=`<path d="M${L},${B}V${T}" ${w}/><text x="${L+10}" y="${mid+5}" fill="var(--mut)">battery out</text>`;
+ const z0=rx-36;let zz=`M${L},${T}H${z0}`;for(let i=0;i<6;i++)zz+=`L${z0+6+i*12},${T+(i%2?8:-8)}`;zz+=`L${z0+72},${T}H${R}`;
+ s+=`<path d="${zz}" ${w} stroke-linejoin="round"/><text x="${rx}" y="${T-16}" text-anchor="middle">R = ${rc.R} kΩ</text>`;
+ s+=`<path d="M${R},${T}V${mid-6}M${R},${mid+6}V${B}" ${w}/><line x1="${R-22}" x2="${R+22}" y1="${mid-6}" y2="${mid-6}" stroke="var(--pos)" stroke-width="3.5"/><line x1="${R-22}" x2="${R+22}" y1="${mid+6}" y2="${mid+6}" stroke="var(--neg)" stroke-width="3.5"/>`;
+ const n=Math.round(5*v.q/v.Qm);for(let i=0;i<n;i++){const x=R-18+i*9;s+=`<text class="ns" x="${x}" y="${mid-12}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--pos)">+</text><text class="ns" x="${x}" y="${mid+24}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--neg)">−</text>`}
+ s+=`<path d="M${L},${B}H${R}" ${w}/>`;
+ const dir=v.ch?-1:1;if(v.I>v.I0*.01)s+=`<line x1="${rx-dir*24}" y1="${B+16}" x2="${rx+dir*24}" y2="${B+16}" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#mink)"/><text x="${rx}" y="${B+38}" text-anchor="middle">I = ${f2(v.I)} mA</text>`;
+ else s+=`<text x="${rx}" y="${B+30}" text-anchor="middle" fill="var(--mut)">I ≈ 0</text>`;
+ rcc.innerHTML=s;rcc.appendChild(dotsG);rcG={L,R,T,B,mid,P:2*(R-L)+2*(B-T)};
+ RCC.set([{id:'vr',ax:rx,ay:T+9,html:`V<sub>R</sub> = IR = ${f2(v.Vr)} V`,dx:0,dy:30,cls:'n s'},
+  {id:'vc',ax:R-22,ay:mid,html:`<b>V<sub>C</sub> = q/C = ${f2(v.Vc)} V</b>${W<480?'':`<br>q = ${f2(v.q)} μC piles up here; none crosses the gap`}`,dx:-18,dy:0,cls:'p s'},
+  {id:'kvl',ax:rx,ay:B-36,html:v.ch?`<b>Loop rule</b>: ε = V<sub>R</sub> + V<sub>C</sub><br>${rc.e} V = ${f2(v.Vr)} V + ${f2(v.Vc)} V`:`<b>Loop rule</b>: V<sub>C</sub> = V<sub>R</sub> = ${f2(v.Vc)} V`,dx:0,dy:0,cls:'k',nl:true}]);
+ drawDots(0)}
+let ph=0;function drawDots(dt){if(!rcG)return;const v=rcV(),g=rcG,h=g.B-g.T,w=g.R-g.L;ph+=(v.ch?1:-1)*130*(v.I/v.I0)*dt;ph=((ph%24)+24)%24;let s='';const n=Math.floor(g.P/24);
+ for(let k=0;k<n;k++){const u=(k*24+ph)%g.P;let x,y;if(u<h){x=g.L;y=g.B-u}else if(u<h+w){x=g.L+(u-h);y=g.T}else if(u<2*h+w){x=g.R;y=g.T+(u-h-w)}else{x=g.R-(u-2*h-w);y=g.B}
+  if(Math.abs(y-g.mid)<11&&(x===g.R||(x===g.L&&v.ch)))continue;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="var(--mut)"/>`}
+ dotsG.innerHTML=v.I>v.I0*.004?s:''}
+function drawRc(v){const W=rcs.clientWidth,H2=rcs.clientHeight;if(!W||!H2)return;
+ const m={l:40,r:44,t:20,b:46},X=x=>m.l+x/5*(W-m.l-m.r),Y=y=>m.t+(1-y)*(H2-m.t-m.b);let s='';
+ for(const y of [0,.5,1])s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="${y?'var(--rule)':'var(--mut)'}"/><text x="${m.l-7}" y="${Y(y)+4}" text-anchor="end" font-size="13">${y}</text>`;
+ for(const [y,l] of [[1-Math.exp(-1),'63%'],[Math.exp(-1),'37%']])s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--mut)" stroke-dasharray="2 4"/><text x="${W-m.r+6}" y="${Y(y)+4}" font-size="13" fill="var(--mut)">${l}</text>`;
+ for(let i=0;i<=5;i++){s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(0)}" y2="${Y(0)+5}" stroke="var(--ink)"/><text x="${X(i)}" y="${H2-m.b+19}" text-anchor="middle" font-style="italic">${i===0?'0':(i===1?'':i)+'τ'}</text>`;if(W>=480||i%2)s+=`<text x="${X(i)}" y="${H2-m.b+37}" text-anchor="middle" font-size="13" fill="var(--mut)">${f2(i*v.tau)} s</text>`}
+ const fq=x=>v.ch?1-Math.exp(-x):Math.exp(-x),fi=x=>Math.exp(-x),cv=(f,c,dash)=>{let d='';for(let i=0;i<=150;i++){const x=5*i/150;d+=(i?'L':'M')+X(x).toFixed(1)+','+Y(f(x)).toFixed(1)}return `<path d="${d}" fill="none" stroke="${c}" stroke-width="2.6"${dash?' stroke-dasharray="7 5"':''}/>`};
+ s+=cv(fi,'var(--neg)')+cv(fq,'var(--pos)',!v.ch);
+ const xt=X(v.x);s+=`<line x1="${xt}" x2="${xt}" y1="${m.t}" y2="${Y(0)}" stroke="var(--ink)" stroke-dasharray="3 3"/><circle cx="${xt}" cy="${Y(fq(v.x))}" r="5.5" fill="var(--pos)"/><circle cx="${xt}" cy="${Y(fi(v.x))}" r="5.5" fill="var(--neg)"/>`;
+ rcs.innerHTML=s;
+ const c=v.ch?[{id:'a',ax:X(0),ay:Y(1),html:'<b>t = 0</b>: empty capacitor acts like a wire, I = ε/R',dx:22,dy:4},{id:'b',ax:X(1),ay:Y(1-Math.exp(-1)),html:'<b>one τ = RC</b>: 63% charged, current down to 37%',dx:30,dy:28},{id:'c',ax:X(5),ay:Y(fq(5)),html:'<b>5τ</b>: over 99% charged. No current: the capacitor acts like a break in the wire',dx:-10,dy:110}]
+  :[{id:'a',ax:X(0),ay:Y(1),html:'<b>t = 0</b>: full charge Q₀ drives the biggest current, Q₀/RC',dx:22,dy:6},{id:'b',ax:X(1),ay:Y(Math.exp(-1)),html:'<b>one τ</b>: q, V<sub>C</sub> and I all down to 37%. They share one curve',dx:30,dy:-40},{id:'c',ax:X(5),ay:Y(fq(5)),html:'<b>5τ</b>: under 1% left',dx:-10,dy:-60}];
+ RCL.set(c.map(o=>({...o,cls:'s'})))}
+function upRc(){const v=rcV();$('oR').textContent=rc.R+' kΩ';$('oC').textContent=rc.C+' μF';$('oE').textContent=rc.e+' V';$('oT').textContent=v.x.toFixed(2)+'τ = '+f2(v.x*v.tau)+' s';
+ const it=[['τ = RC',f2(v.tau)+' s'],[v.ch?'q<sub>max</sub> = Cε':'Q₀ = Cε',f2(v.Qm)+' μC'],['I₀ = ε/R',f2(v.I0)+' mA'],['q(t)',f2(v.q)+' μC'],['I(t)',f2(v.I)+' mA'],['V<sub>C</sub>(t)',f2(v.Vc)+' V'],['V<sub>R</sub>(t)',f2(v.Vr)+' V'],[v.ch?'charged':'remaining',(100*(v.ch?1-Math.exp(-v.x):Math.exp(-v.x))).toFixed(1)+'%']];
+ $('rcd').innerHTML=it.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');drawRc(v);drawRcc(v)}
+const rcB=[$('rcC'),$('rcD')];rcB.forEach(b=>b.addEventListener('click',()=>{rc.m=b.id==='rcD'?'d':'c';press(rcB,b);upRc()}));
+[['rR','R'],['rC','C'],['rE','e'],['rT','t']].forEach(([id,k])=>{const el=$(id);el.addEventListener('input',()=>{rc[k]=+el.value;if(k==='t')rc.play=false;upRc()})});
+$('rcPlay').addEventListener('click',()=>{rc.play=!rc.play;if(rc.play)rc.t=0;$('rcPlay').textContent=rc.play?'Pause':'Play from t = 0';upRc()});
+let rcVis=false;const ioRc=new IntersectionObserver(es=>{rcVis=es[0].isIntersecting});ioRc.observe($('rc'));
+let lastR=0;function rcLoop(t){const dt=lastR?Math.min(.05,(t-lastR)/1000):0;lastR=t;
+ if(rcVis){if(rc.play){rc.t=Math.min(5,rc.t+dt*.8);$('rT').value=rc.t;if(rc.t>=5){rc.play=false;$('rcPlay').textContent='Play from t = 0'}upRc()}else if(!RM)drawDots(dt)}
+ requestAnimationFrame(rcLoop)}
+
+/* =====================================================================
+   0. GUIDED LESSON: plays by itself like a video, stays a live 3D model
+   ===================================================================== */
+const PL={t:0,play:false,speed:1,dur:0,dirty:true,cue:-1,ch:-1,free:false,catch:false,keyS:'',readS:''};
+const KF={},CUES=[],CHS=[],LABS=[];let PT=0;
+const PD={lvis:1,land:0,f:1,rings:0,arrs:0,qQ:0,ball:0,bx:2.3,bz:1.35,eA:0,fA:0,fdir:1,tri:0,run:0,charged:0,qs:1,en:0,mini:1,
+ th:.5,ph:1.02,r:12.5,tx:0,ty:.2,tz:0,capV:0,dmm:2,chg:0,fld:0,eqp:0,diel:0,bat:1,Qf:0};
+const easeIO=u=>u<.5?2*u*u:1-((-2*u+2)**2)/2;
+const kf=n=>KF[n]||(KF[n]=[[0,PD[n]]]);
+const lastV=n=>{const a=kf(n);return a[a.length-1][1]};
+function kt(n,v,dur=1,delay=0){const a=kf(n),lt=a[a.length-1][0],t0=Math.max(PT+delay,lt);a.push([t0,lastV(n)]);a.push([t0+dur,v])}
+function setv(n,v,delay=0){const a=kf(n),lt=a[a.length-1][0],t0=Math.max(PT+delay,lt);a.push([t0,lastV(n)]);a.push([t0+.001,v])}
+function pv(n,t){const a=KF[n];if(!a)return PD[n];if(t<=a[0][0])return a[0][1];for(let i=1;i<a.length;i++)if(t<a[i][0]){const p=a[i-1],q=a[i],u=(t-p[0])/((q[0]-p[0])||1);return p[1]+(q[1]-p[1])*easeIO(u)}return a[a.length-1][1]}
+function chapter(title,link,go){CHS.push({title,link,go,t0:PT,cmp:null})}
+const mark=()=>{CHS[CHS.length-1].cmp=PT};
+function beat(dur,text,eq,fn,labs){CUES.push({t0:PT,t1:PT+dur,text,eq:eq||''});(labs||[]).forEach(l=>LABS.push({...l,t0:PT+(l.d||0),t1:PT+dur}));if(fn)fn();PT+=dur}
+const capQ=()=>(1+2*lastV('diel'))*EPS*.02/(lastV('dmm')*1e-3)*12;
+const camTo=(th,ph,r,tx,ty,tz,dur,delay=0)=>{kt('th',th,dur,delay);kt('ph',ph,dur,delay);kt('r',r,dur,delay);kt('tx',tx,dur,delay);kt('ty',ty,dur,delay);kt('tz',tz,dur,delay)};
+
+chapter('Potential is height','V','EV');
+beat(5,'Start with empty space. Every point has an electric potential V, in volts. With no charges around, V is zero everywhere: flat ground.');
+beat(6,'Add a positive charge Q. The potential rises around it. Picture V as height: Q sits on top of a hill.','V = kQ/r',()=>{kt('qQ',1,.8,.3);kt('land',1,3,.6);kt('r',11.6,5)},[{id:'Q',at:'Q',html:'<b>+Q</b>',dx:-34,dy:-26,cls:'p',d:.8}]);
+beat(7,'Each ring joins points at the same height: an equipotential. The rings are equal steps of V, so they crowd together where the hill is steep.','',()=>{kt('rings',1,1.5,.2)},[{id:'ring',at:'ring',html:'<b>equipotential</b>: the same V all the way round',dx:-36,dy:40,d:.8}]);
+chapter('The field is the slope','EV','EV');
+beat(7,'Pick a point. The electric field E points straight downhill: the steepest way down.','',()=>{kt('ball',1,.6);kt('eA',1,1.2,.8);camTo(.85,1.0,9.2,1.1,.3,.7,3)},[{id:'e',at:'eTip',html:'<b>E</b> points downhill',dx:26,dy:-22,cls:'k',d:1.6}]);
+beat(7,'How strong? E is the steepness: the drop in V divided by the distance you move.','E = −dV/ds',()=>{kt('tri',1,1,.3)},[{id:'rise',at:'rise',html:'drop in V',dx:28,dy:6,cls:'s',d:1},{id:'run',at:'run',html:'distance Δs',dx:-10,dy:30,cls:'s',d:1}]);
+beat(7,'Closer to Q the ground is steeper, so E is bigger. The small arrows show E at every point.','',()=>{kt('tri',0,.5);kt('arrs',1,1.5,.3);kt('bx',1.05,3,.8);kt('bz',.62,3,.8)},[{id:'e2',at:'eTip',html:'steeper: <b>bigger E</b>',dx:26,dy:-22,cls:'k',d:3.6}]);
+beat(7,'From directly above, the hill becomes the flat map from your textbook. Field lines cross the equipotential rings at right angles.','',()=>{camTo(0,.05,12.4,0,0,0,2.6)},[{id:'map',at:'ring2',html:'field lines cross rings at 90°',dx:34,dy:34,cls:'k',d:2.8}]);
+chapter('Force: F = qE','FE','FE');
+beat(7,'Put a test charge q at that point. It feels a force: the field multiplied by its charge.','F = qE',()=>{camTo(.75,1.0,9.4,.8,.3,.5,2.4);kt('arrs',.3,1);setv('charged',1,1);kt('fA',1,1.2,1.6)},[{id:'f',at:'fTip',html:'<b>F = qE</b> on +q',dx:26,dy:26,cls:'p',d:2.6}]);
+beat(7,'Make q negative and the force turns around. E does not change: the field belongs to the place, not to the charge.','',()=>{kt('fdir',-1,1.6,.8);setv('qs',-1,1.6)},[{id:'f2',at:'fTip',html:'<b>F</b> on −q: reversed',dx:-26,dy:26,cls:'n',d:2.4},{id:'e3',at:'eTip',html:'<b>E</b>: unchanged',dx:26,dy:-22,cls:'k',d:2.4}]);
+chapter('Potential energy: U = qV','UV','UV');
+beat(8,'Potential energy is U = qV. For a negative q, every height is multiplied by a negative number: the hill of V becomes a well of U.','U = qV',()=>{kt('eA',0,.6);kt('fA',0,.6);kt('arrs',0,.6);kt('f',-1,3,1);camTo(.5,1.02,11.4,0,0,0,3)},[{id:'well',at:'Q',html:'for −q: a <b>well</b> of U',dx:-34,dy:34,cls:'n',d:3.6}]);
+beat(6,'So a negative charge is pulled toward +Q: on its own U landscape, it is rolling downhill into the well.','',()=>{kt('th',1.1,6)});
+beat(6,'For a positive q, U has the same shape as V. The hill comes back.','',()=>{setv('qs',1,.4);kt('fdir',1,.2,.4);kt('f',1,3,.6)});
+chapter('Everything rolls downhill on U','FU','FU');
+beat(6,'On the U landscape the force always points downhill. That is the vertical link of the square: F is the slope of U.','F = −dU/ds',()=>{camTo(.75,1.0,10,.9,.3,.55,2.5);kt('fA',1,1,.6)},[{id:'f3',at:'fTip',html:'<b>F</b> points downhill on U',dx:26,dy:26,cls:'p',d:1.2}]);
+beat(9,'Let it go. q slides off the hill: potential energy turns into kinetic energy, and K + U stays exactly the same.','K + U = constant',()=>{kt('fA',0,.4);kt('en',1,.6);kt('run',1,6.5,.8);camTo(.6,1.0,13.4,0,0,0,6.5,.5)});
+beat(7,'That is the whole square. Sideways: multiply or divide by q. Up: take the slope. Down: add up the area.','',()=>{kt('en',0,.6,.2);setv('mini',2)});
+chapter('A capacitor: two plates and a gap','C','C');
+beat(6,'A capacitor is two metal plates facing each other across a small gap, wired to a battery.','',()=>{kt('ball',0,.6);kt('rings',0,.8);kt('land',0,1.6);kt('qQ',0,1);setv('lvis',0,1.7);setv('mini',0,1.7);kt('capV',1,1.6,1.8);camTo(.55,1.08,11.4,0,-.8,0,3,1.2)},[{id:'bat0',at:'battery',html:'battery: <b>12 V</b>',dx:54,dy:8,cls:'k',d:3.4}]);
+beat(7,'Charge flows on: +Q on one plate, −Q on the other. Opposite charges attract, so they gather on the inner faces.','',()=>{kt('chg',1,4,.4)},[{id:'cp',at:'plateP',html:'<b>+Q</b> on the inner face',dx:-30,dy:-26,cls:'p',d:1},{id:'cn',at:'plateN',html:'<b>−Q</b>',dx:30,dy:-8,cls:'n',d:1}]);
+beat(7,'Between the plates the field is uniform: the same size and direction everywhere in the gap. Outside, it is almost zero.','E = σ/ε₀',()=>{kt('fld',1,2,.3)},[{id:'cE',at:'field',html:'<b>E</b>: the same everywhere in the gap',dx:36,dy:34,cls:'k',d:1.2}]);
+beat(7,'The equipotentials are flat planes. V falls evenly across the gap, from 12 V down to 0 V.','V = Ed',()=>{kt('eqp',1,1.5,.3)});
+beat(6,'Capacitance is the charge stored per volt. It depends only on the shape: plate area and gap.','C = Q/V = ε₀A/d',()=>{kt('th',.8,6)});
+chapter('Pull the plates apart, battery disconnected','dQ','dQ');
+beat(5,'Disconnect the battery. Now the charge is trapped: Q cannot change.','',()=>{setv('Qf',capQ(),.2);kt('bat',0,1.2,.4);kt('th',.55,3)},[{id:'bat1',at:'battery',html:'<b>disconnected</b>: Q is trapped',dx:54,dy:8,cls:'k',d:1.2}]);
+mark();
+beat(9,'Pull the plates apart. Same charge, so the same field: E does not change. But it now spans twice the gap, so V = Ed doubles.','V = Ed:  12 V → 24 V',()=>{kt('dmm',4,4.5,.6)});
+beat(6,'The stored energy U = Q²/2C doubles too. The extra energy is the work you did pulling the attracting plates apart.','U = Q²/2C');
+chapter('Same move, battery connected','dV','dV');
+beat(6,'Push them back together, and this time reconnect the battery.','',()=>{kt('dmm',2,2.5,.3);kt('bat',1,1.2,3)},[{id:'bat2',at:'battery',html:'<b>connected</b>: V is held at 12 V',dx:54,dy:8,cls:'k',d:3.4}]);
+mark();
+beat(9,'Now the battery holds V at 12 V. Pull the plates apart and charge flows back into the battery: Q halves, so E halves too.','V fixed: Q and E halve',()=>{kt('dmm',4,4.5,.6)});
+chapter('Slide in a dielectric','k','kQ');
+beat(6,'Reset the gap, then disconnect again so Q is trapped.','',()=>{kt('dmm',2,2.5,.3);setv('Qf',capQ(),2.9);kt('bat',0,1.2,3)});
+mark();
+beat(10,'Slide in a dielectric with κ = 3. Its molecules line up and cancel part of the field: E drops to a third, V drops to 4 V, and C = Q/V triples.','E → E/κ',()=>{kt('diel',1,5,.6)},[{id:'dk',at:'diel',html:'bound charges cancel part of <b>E</b>',dx:-40,dy:42,cls:'s',d:4.2}]);
+beat(6,'That is the tour. Scroll down to explore each part at your own pace, or press Try it yourself.','',()=>{kt('th',1.0,6);kt('r',12.8,6)});
+PL.dur=PT;
+
+function capPhys(t){const d=pv('dmm',t),k=1+2*pv('diel',t),bat=pv('bat',t),C=k*EPS*.02/(d*1e-3),Q=bat>=.5?C*12:pv('Qf',t),V=Q/C;return{d,k,C,Q,V,E:V/(d*1e-3),U:.5*Q*V,s:Q/.02}}
+const plAnc={};let plApply=()=>{};let SPL=null;
+const TRJ=[];{const SF=.35;let x=1.05,z=.62,vx=0,vz=0,t=0,k=0;const h=.002,v1=(x,z)=>1/Math.sqrt(x*x+z*z+SF*SF);TRJ.push([x,z,0,v1(x,z)]);while(Math.abs(x)<3.9&&Math.abs(z)<3.9&&t<30){const d3=(x*x+z*z+SF*SF)**1.5;vx+=x/d3*h;vz+=z/d3*h;x+=vx*h;z+=vz*h;t+=h;if(++k%10===0)TRJ.push([x,z,.5*(vx*vx+vz*vz),v1(x,z)])}}
+if(HAS3D){
+ const padP={t:52,b:150};
+ SPL=Stage($('stP'),{th:PD.th,ph:PD.ph,r:PD.r,tgt:[0,.2,0],pad:padP});SPL.rmin=3.5;SPL.rmax=24;PL.pad=padP;
+ const mPos=mat('MeshLambertMaterial','pos'),mNeg=mat('MeshLambertMaterial','neg'),mInk=mat('MeshLambertMaterial','ink');
+ const LG=new THREE.Group();SPL.scene.add(LG);
+ const NGp=90,EXP=4,SF=.35,HMp=2.4,v1=(x,z)=>1/Math.sqrt(x*x+z*z+SF*SF),e1=(x,z)=>{const d3=(x*x+z*z+SF*SF)**1.5;return[x/d3,z/d3]},h1=v=>HMp*Math.tanh(v/HMp);
+ const sg=new THREE.PlaneGeometry(2*EXP,2*EXP,NGp,NGp);sg.rotateX(-Math.PI/2);const nv=sg.attributes.position.count,vb=new Float32Array(nv),hb=new Float32Array(nv);
+ {const p=sg.attributes.position;for(let i=0;i<nv;i++){vb[i]=v1(p.getX(i),p.getZ(i));hb[i]=h1(vb[i])}}
+ sg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(nv*3),3));
+ LG.add(new THREE.Mesh(sg,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide})));
+ const cN=new THREE.Color(),cP=new THREE.Color(),cM=new THREE.Color(),tc=new THREE.Color();const pcol=()=>{cN.set(isDark()?'#3c434e':'#eceef2');cP.setStyle(P.pos);cM.setStyle(P.neg)};pcol();
+ const seg=[],lev=[];{const n=NGp+1,s=2*EXP/NGp;for(let L=.25;L<=2.51;L+=.25){for(let j=0;j<NGp;j++)for(let i=0;i<NGp;i++){const k=j*n+i,a=vb[k]-L,b=vb[k+1]-L,c=vb[k+n+1]-L,d=vb[k+n]-L,x0=-EXP+i*s,z0=-EXP+j*s,q=[];if((a>0)!==(b>0))q.push(x0+s*a/(a-b),z0);if((b>0)!==(c>0))q.push(x0+s,z0+s*b/(b-c));if((c>0)!==(d>0))q.push(x0+s-s*c/(c-d),z0+s);if((d>0)!==(a>0))q.push(x0,z0+s-s*d/(d-a));for(let m=0;m+3<q.length;m+=4){seg.push(q[m],q[m+1],q[m+2],q[m+3]);lev.push(L)}}}}
+ const cGeo=new THREE.BufferGeometry(),cMat=mat('LineBasicMaterial','ink',{transparent:true,opacity:0}),cLn=new THREE.LineSegments(cGeo,cMat);
+ const aGeo=new THREE.BufferGeometry(),aMat=mat('LineBasicMaterial','ink',{transparent:true,opacity:0}),aLn=new THREE.LineSegments(aGeo,aMat);
+ const tGeo=new THREE.BufferGeometry(),tMat=mat('LineBasicMaterial','ink',{transparent:true,opacity:0}),tLn=new THREE.LineSegments(tGeo,tMat);
+ const gGeo=new THREE.BufferGeometry(),gLn=new THREE.LineSegments(gGeo,mat('LineBasicMaterial','mut',{transparent:true,opacity:.3}));
+ const qm=new THREE.Mesh(SPH,mPos),ball=new THREE.Mesh(SPH,mInk),aE=arrowMesh(mInk,.03),aF=arrowMesh(mPos,.045);LG.add(gLn,cLn,aLn,tLn,qm,ball,aE,aF);
+ let lastF=null;
+ const layLand=F=>{const p=sg.attributes.position,col=sg.attributes.color;for(let i=0;i<nv;i++){p.setY(i,F*hb[i]);const t=Math.tanh(F*vb[i]*.9);tc.copy(cN).lerp(t>0?cP:cM,Math.min(1,Math.pow(Math.abs(t),.85)*.92));col.setXYZ(i,tc.r,tc.g,tc.b)}p.needsUpdate=true;col.needsUpdate=true;sg.computeVertexNormals();sg.computeBoundingSphere();
+  const a=new Float32Array(seg.length/4*6);for(let m=0,o=0;m<seg.length;m+=4){const y=F*h1(lev[m/4])+.025;a[o++]=seg[m];a[o++]=y;a[o++]=seg[m+1];a[o++]=seg[m+2];a[o++]=y;a[o++]=seg[m+3]}cGeo.setAttribute('position',new THREE.BufferAttribute(a,3));cGeo.computeBoundingSphere();
+  const ar=[],cs=Math.cos(.45),sn=Math.sin(.45);for(let x=-3.6;x<=3.61;x+=.8)for(let z=-3.6;z<=3.61;z+=.8){if(Math.hypot(x,z)<.6)continue;const [ex,ez]=e1(x,z),m=Math.hypot(ex,ez),ux=ex/m,uz=ez/m,len=Math.min(.6,.2+.32*Math.sqrt(m)),x2=x+ux*len,z2=z+uz*len,y1=F*h1(v1(x,z))+.05,y2=F*h1(v1(x2,z2))+.05,hl=.14;ar.push(x,y1,z,x2,y2,z2);for(const s of [1,-1])ar.push(x2,y2,z2,x2-hl*(ux*cs-s*uz*sn),y2,z2-hl*(s*ux*sn+uz*cs))}
+  aGeo.setAttribute('position',new THREE.Float32BufferAttribute(ar,3));aGeo.computeBoundingSphere();
+  const gl=[],N=48,yy=(x,z)=>F*h1(v1(x,z))+.012;for(let c=-4;c<=4;c+=1){for(let i=0;i<N;i++){const a=-4+8*i/N,b=-4+8*(i+1)/N;gl.push(a,yy(a,c),c,b,yy(b,c),c,c,yy(c,a),a,c,yy(c,b),b)}}gGeo.setAttribute('position',new THREE.Float32BufferAttribute(gl,3));gGeo.computeBoundingSphere()};
+ const CG=new THREE.Group();SPL.scene.add(CG);
+ const mNegP=mat('MeshLambertMaterial','neg',{transparent:true,opacity:.5}),mPosS=mat('MeshLambertMaterial','pos',{transparent:true,opacity:.7}),mNegS=mat('MeshLambertMaterial','neg',{transparent:true,opacity:.7}),mInkC=mat('MeshLambertMaterial','ink',{transparent:true,opacity:0}),mBat=mat('MeshLambertMaterial','ink',{transparent:true,opacity:1});
+ const pL=new THREE.Mesh(BOX,mPos),pR=new THREE.Mesh(BOX,mNegP),qP=new THREE.InstancedMesh(SPH,mPos,800),qN=new THREE.InstancedMesh(SPH,mNeg,800),bP=new THREE.InstancedMesh(SPH,mPosS,700),bN=new THREE.InstancedMesh(SPH,mNegS,700);
+ const fGeo=new THREE.BufferGeometry(),fMat=mat('LineBasicMaterial','ink',{transparent:true,opacity:0}),fLn=new THREE.LineSegments(fGeo,fMat),fCn=new THREE.InstancedMesh(CONE,mInkC,260);
+ const mPl=mat('MeshBasicMaterial','mut',{transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}),lPl=mat('LineDashedMaterial','mut',{dashSize:.12,gapSize:.08,transparent:true,opacity:0});
+ const pg=new THREE.PlaneGeometry(1,1);pg.rotateY(Math.PI/2);
+ const eqP=[0,1,2].map(()=>new THREE.Mesh(pg,mPl)),eqE=[0,1,2].map(()=>{const l=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([V3(0,-.5,-.5),V3(0,.5,-.5),V3(0,.5,.5),V3(0,-.5,.5)]),lPl);l.computeLineDistances();return l});
+ const mDi=mat('MeshLambertMaterial','neg',{transparent:true,opacity:.2,depthWrite:false}),diel=new THREE.Mesh(BOX,mDi),wires=new THREE.Group();
+ CG.add(pL,pR,qP,qN,bP,bN,fLn,fCn,diel,wires,...eqP,...eqE);
+ const QX=new THREE.Quaternion().setFromUnitVectors(UP,V3(1,0,0));
+ const ORD={},hsh=i=>{const x=Math.sin(i*12.9898)*43758.5453;return x-Math.floor(x)};const ord=n=>ORD[n]||(ORD[n]=[...Array(n*n).keys()].sort((a,b)=>hsh(a)-hsh(b)));
+ let wKey='',fKey='';
+ const layCap=(st,g,sc)=>{const s=3.2,gp=.9+(st.d-1)/9*3.1,g2=gp/2,s2=s/2,chg=g('chg'),fld=g('fld'),eqp=g('eqp'),dl=g('diel'),bat=g('bat');
+  pL.scale.set(.09,s,s);pL.position.set(-g2-.045,0,0);pR.scale.set(.09,s,s);pR.position.set(g2+.045,0,0);
+  const grid=(im,x,sp,r,max,frac,yo)=>{const n=Math.max(1,Math.min(max,Math.floor(s/sp))),o=ord(n),N=Math.round(n*n*frac);for(let k=0;k<N;k++){const idx=o[k],i=(idx/n)|0,j=idx%n;M4.compose(P3.set(x,-s2+(i+.5)*s/n+(yo||0),-s2+(j+.5)*s/n),Q0,S3.setScalar(r));im.setMatrixAt(k,M4)}im.count=N;im.instanceMatrix.needsUpdate=true};
+  const sp=clamp(.42*Math.sqrt(ref.s/st.s),.16,1.4);grid(qP,-g2+.02,sp,.05,26,chg);grid(qN,g2-.02,sp,.05,26,chg);
+  const zo=(1-dl)*(s+.6);diel.visible=dl>.005;bP.visible=bN.visible=dl>.5;
+  if(diel.visible){diel.scale.set(gp*.94,s*.97,s*.97);diel.position.set(0,zo,0)}
+  if(dl>.5){const sb=st.s*(1-1/st.k),sp2=clamp(.42*Math.sqrt(ref.s/Math.max(sb,1e-12)),.18,1.6),fr=Math.min(1,(dl-.5)/.5);grid(bN,-gp*.47+.06,sp2,.032,24,fr,zo);grid(bP,gp*.47-.06,sp2,.032,24,fr,zo)}
+  fMat.opacity=.55*fld;mInkC.opacity=fld;fLn.visible=fCn.visible=fld>.01;
+  const fk=`${gp.toFixed(3)}|${st.E.toFixed(0)}`;if(fLn.visible&&fk!==fKey){fKey=fk;const fs=clamp(.6*Math.sqrt(ref.E/st.E),.3,1.7),m=Math.max(1,Math.min(14,Math.floor(s/fs))),fl=[];let k=0;for(let i=0;i<m;i++)for(let j=0;j<m;j++){const y=-s2+(i+.5)*s/m,z=-s2+(j+.5)*s/m;fl.push(-g2+.07,y,z,g2-.07,y,z);M4.compose(P3.set(.05,y,z),QX,S3.set(.055,.16,.055));fCn.setMatrixAt(k++,M4)}fCn.count=k;fCn.instanceMatrix.needsUpdate=true;fGeo.setAttribute('position',new THREE.Float32BufferAttribute(fl,3));fGeo.computeBoundingSphere()}
+  mPl.opacity=.1*eqp;lPl.opacity=eqp;[.25,.5,.75].forEach((f,i)=>{const x=-g2+gp*f;eqP[i].visible=eqE[i].visible=eqp>.01;eqP[i].position.set(x,0,0);eqP[i].scale.set(1,s,s);eqE[i].position.set(x,0,0);eqE[i].scale.set(1,s,s)});
+  const yb=-s2-1.15,xl=-g2-.045,xr=g2+.045,gapW=.1+.55*(1-bat);mBat.opacity=.25+.75*bat;
+  const wk=`${gp.toFixed(3)}|${bat.toFixed(2)}`;if(wk!==wKey){wKey=wk;wires.clear();const W=(a,b)=>wires.add(wire(a,b,.028,mInk));W(V3(xl,-s2,0),V3(xl,yb,0));W(V3(xr,-s2,0),V3(xr,yb,0));W(V3(xl,yb,0),V3(-gapW,yb,0));W(V3(xr,yb,0),V3(gapW,yb,0));
+   if(bat<.97)[-gapW,gapW].forEach(x=>{const t=new THREE.Mesh(SPH,mInk);t.scale.setScalar(.065);t.position.set(x,yb,0);wires.add(t)});
+   const b1=new THREE.Mesh(BOX,mBat),b2=new THREE.Mesh(BOX,mBat);b1.scale.set(.04,.64,.64);b1.position.set(-.1,yb,0);b2.scale.set(.11,.34,.34);b2.position.set(.1,yb,0);wires.add(b1,b2)}
+  const S=v=>v.multiplyScalar(sc);
+  Object.assign(plAnc,{plateP:S(V3(-g2-.05,s2*.55,s2)),plateN:S(V3(g2+.05,s2*.5,s2*.3)),field:S(V3(.05,-s2*.62,s2*.82)),battery:S(V3(0,yb-.3,0)),diel:S(V3(0,-s2*.25+zo,s2*.97))});
+  plAnc.tags=eqp>.5?[[-g2,st.V,'pv0'],[0,st.V/2,'pv1'],[g2,0,'pv2']].map(([x,v,id])=>({id,p:S(V3(x,s2+.05,-s2*.25)),html:`${f2(v)} V`})):null};
+ plApply=t=>{const g=n=>pv(n,t);
+  LG.visible=g('lvis')>.5;
+  if(LG.visible){const F=g('land')*g('f');if(F!==lastF){layLand(F);lastF=F}
+   const R=g('rings'),A=g('arrs');cMat.opacity=.45*R;cLn.visible=R>.01;aMat.opacity=.7*A;aLn.visible=A>.01;
+   const qq=g('qQ'),top=F*h1(v1(0,0));qm.visible=qq>.01;qm.scale.setScalar(.14*qq);qm.position.set(0,top+.13,0);
+   const B=g('ball'),run=g('run');let bx=g('bx'),bz=g('bz'),ri=-1;if(run>0){ri=Math.min(TRJ.length-1,Math.round(run*(TRJ.length-1)));bx=TRJ[ri][0];bz=TRJ[ri][1]}
+   const y0=F*h1(v1(bx,bz)),ch=g('charged')>.5,qs=g('qs')>0?1:-1;
+   ball.visible=B>.01;ball.scale.setScalar((ch?.17:.1)*Math.max(B,.01));ball.material=ch?(qs>0?mPos:mNeg):mInk;ball.position.set(bx,y0+(ch?.17:.1),bz);
+   const [ex,ez]=e1(bx,bz),m=Math.hypot(ex,ez),ux=ex/m,uz=ez/m,L0=Math.min(1.7,.4+.62*Math.sqrt(m)),eA=g('eA'),fA=g('fA'),fd=g('fdir'),fl=L0*fA*Math.abs(fd),fs=fd>=0?1:-1;
+   aE.visible=eA>.01&&B>.5;if(aE.visible)aE.set(V3(bx,y0+.68,bz),V3(ux,0,uz),L0*eA);
+   aF.visible=fA>.01&&fl>.02&&B>.5;aF.mat(qs>0?mPos:mNeg);if(aF.visible)aF.set(V3(bx,y0+.17,bz),V3(fs*ux,0,fs*uz),fl);
+   const tr=g('tri'),x1=bx+ux*.95,z1=bz+uz*.95,y1=F*h1(v1(x1,z1));tMat.opacity=tr;tLn.visible=tr>.01;if(tLn.visible){tGeo.setAttribute('position',new THREE.Float32BufferAttribute([bx,y0+.03,bz,x1,y0+.03,z1,x1,y0+.03,z1,x1,y1+.03,z1],3));tGeo.computeBoundingSphere()}
+   const rA=1.2866,rB=1.9692;
+   Object.assign(plAnc,{Q:V3(0,top+.32,0),ring:V3(rA*Math.sin(.95),F*h1(.75)+.03,rA*Math.cos(.95)),ring2:V3(rB*Math.sin(-.7),F*h1(.5)+.03,rB*Math.cos(-.7)),eTip:V3(bx+ux*L0*eA,y0+.68,bz+uz*L0*eA),fTip:V3(bx+fs*ux*fl,y0+.17,bz+fs*uz*fl),rise:V3(x1,(y0+y1)/2,z1),run:V3((bx+x1)/2,y0+.03,(bz+z1)/2)});
+   PL.enV=ri>=0?{K:TRJ[ri][2],U:TRJ[ri][3]}:{K:0,U:v1(bx,bz)}}
+  const cv=g('capV');CG.visible=cv>.01;
+  if(CG.visible){const sc=.3+.7*cv;CG.scale.setScalar(sc);layCap(capPhys(t),g,sc)}else plAnc.tags=null};
+ let lastPl=0;
+ SPL.tick=t=>{const dt=lastPl?Math.min(.05,(t-lastPl)/1000):0;lastPl=t;let ch=PL.dirty;PL.dirty=false;
+  if(PL.play){PL.t=Math.min(PL.dur,PL.t+dt*PL.speed);if(PL.t>=PL.dur)setPlay(false);ch=true}
+  if(!PL.free){const c=[pv('th',PL.t),pv('ph',PL.t),pv('r',PL.t)],o=SPL.orb,tg=V3(pv('tx',PL.t),pv('ty',PL.t),pv('tz',PL.t));
+   if(PL.catch){o.th=c[0]+(((o.th-c[0]+Math.PI)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)-Math.PI;const k=Math.min(1,dt*4+.02);o.th+=(c[0]-o.th)*k;o.ph+=(c[1]-o.ph)*k;o.r+=(c[2]-o.r)*k;SPL.tgt.lerp(tg,k);if(Math.abs(c[0]-o.th)+Math.abs(c[1]-o.ph)+Math.abs(c[2]-o.r)/10+SPL.tgt.distanceTo(tg)<.004)PL.catch=false;ch=true}
+   else{o.th=c[0];o.ph=c[1];o.r=c[2];SPL.tgt.copy(tg)}}
+  if(ch){plApply(PL.t);plUI(PL.t)}return ch||PL.catch};
+ SPL.onUser=()=>{if(!PL.free){PL.free=true;PL.catch=false;if(PL.play)setPlay(false);$('pFree').hidden=false;$('pBig').hidden=true}};
+ SPL.onReset=()=>{PL.free=false;PL.catch=true;$('pFree').hidden=true;PL.dirty=true;SPL.dirty=true};
+ SPL.tap=()=>setPlay(!PL.play);
+ SPL.labels=()=>{const t=PL.t,o=[];for(const l of LABS){if(t>=l.t0&&t<l.t1){const p=plAnc[l.at];if(!p)continue;const s=SPL.proj(p);o.push({id:l.id,ax:s.x,ay:s.y,html:l.html,dx:l.dx,dy:l.dy,cls:(l.cls||'')+' pl',keep:true,hide:!s.ok})}}
+  if(plAnc.tags)for(const g of plAnc.tags){const s=SPL.proj(g.p);o.push({id:g.id,ax:s.x,ay:s.y,html:g.html,dx:0,dy:-14,cls:'s',keep:true,nl:true,hide:!s.ok})}return o};
+ SPL.theme=()=>{pcol();lastF=null;PL.dirty=true};
+}
+/* ---- player UI ---- */
+const fmtTime=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`;
+const ICON={play:'<svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z"/></svg>',pause:'<svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg>'};
+$('pSegs').innerHTML=CHS.map((c,i)=>`<i style="flex:${((CHS[i+1]?CHS[i+1].t0:PL.dur)-c.t0).toFixed(2)}" title="${c.title}"><b></b></i>`).join('');
+$('pChs').innerHTML=CHS.map((c,i)=>`<li><button data-i="${i}">${i+1}. ${c.title} <span class="cap">${fmtTime((CHS[i+1]?CHS[i+1].t0:PL.dur)-c.t0)}</span></button></li>`).join('');
+$('pTrack').setAttribute('aria-valuemax',String(Math.round(PL.dur)));
+const miniSvg=(link,all)=>{const N={F:[26,26],E:[106,26],U:[26,106],V:[106,106]},Ed={FE:['F','E'],UV:['U','V'],FU:['F','U'],EV:['E','V']};const litE=all?Object.keys(Ed):(Ed[link]?[link]:[]),litN=new Set(all?['F','E','U','V']:litE.flatMap(k=>Ed[k]).concat(link==='V'?['V']:[]));let s='';
+ for(const [k,[a,b]] of Object.entries(Ed)){const p=N[a],q=N[b],on=litE.includes(k),dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy);s+=`<line x1="${p[0]+dx/L*19}" y1="${p[1]+dy/L*19}" x2="${q[0]-dx/L*19}" y2="${q[1]-dy/L*19}" stroke="var(--${on?'pos':'mut'})" stroke-width="${on?3.5:1.5}"/>`}
+ for(const [k,[x,y]] of Object.entries(N)){const on=litN.has(k);s+=`<circle cx="${x}" cy="${y}" r="17" fill="var(--bg)" stroke="var(--${on?'pos':'mut'})" stroke-width="${on?2.5:1.5}"/><text class="ns" x="${x}" y="${y+7}" text-anchor="middle" font-size="20" font-style="italic" font-weight="600" fill="var(--${on?'ink':'mut'})">${k}</text>`}return s};
+function plUI(t){
+ let ci=0;for(let i=0;i<CUES.length;i++)if(t>=CUES[i].t0)ci=i;
+ if(ci!==PL.cue){PL.cue=ci;const c=CUES[ci],sb=$('pSub');$('pEq').textContent=c.eq;$('pTx').textContent=c.text;sb.classList.remove('in');void sb.offsetWidth;sb.classList.add('in');if(PL.pad)PL.pad.b=sb.offsetHeight+80;LEP++}
+ let hi=0;for(let i=0;i<CHS.length;i++)if(t>=CHS[i].t0-1e-6)hi=i;
+ if(hi!==PL.ch){PL.ch=hi;$('pChap').textContent=`Part ${hi+1} of ${CHS.length}: ${CHS[hi].title}`;$('pChs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===hi)))}
+ const C=CHS[hi],mini=pv('mini',t);$('pMini').style.display=mini>.5?'':'none';if(mini>.5){const k=(mini>1.5?'all':C.link);if(k!==PL.miniK){PL.miniK=k;$('pMini').innerHTML=miniSvg(C.link,mini>1.5)}}
+ const showR=pv('capV',t)>.5&&pv('chg',t)>.98;$('pRead').hidden=!showR;
+ if(showR){const st=capPhys(t),b=C.cmp!=null&&t>=C.cmp?capPhys(C.cmp+.001):null;const rows=[['Q','charge',si(st.Q,'C'),'Q'],['V','voltage',si(st.V,'V'),'V'],['E','field',si(st.E,'V/m'),'E'],['C','capacitance',si(st.C,'F'),'C'],['U','energy',si(st.U,'J'),'U']];
+  const h=rows.map(([k,n,v,key])=>{const r=b?st[key]/b[key]:1,c=Math.abs(r-1)>.02;return `<div class="${c?'chg':''}"><span><i>${k}</i> ${n}</span><b>${v}</b><em>${b?(c?(r>1?'↑ ×':'↓ ×')+(r<.1?r.toPrecision(2):r.toFixed(2)):'same'):''}</em></div>`}).join('');if(h!==PL.readS){PL.readS=h;$('pRead').innerHTML=h}}
+ const en=pv('en',t),eb=$('pE');eb.hidden=!(en>.3&&PL.enV);if(!eb.hidden){const K=PL.enV.K,U=PL.enV.U,mx=TRJ[0][3];const row=(n,v,c)=>`<div class="er"><span>${n}</span><div class="bar"><i style="width:${(Math.abs(v)/mx*50).toFixed(1)}%;background:${c}"></i></div><b>${f2(v*UJ)} J</b></div>`;eb.innerHTML=row('K',K,'var(--ink)')+row('U',U,'var(--pos)')+row('K + U',K+U,'var(--mut)')}
+ const k=[];if(pv('lvis',t)>.5){if(pv('land',t)>.3)k.push(`<span>height = <b>${pv('f',t)<0||C.link==='UV'||C.link==='FU'?'U':'V'}</b></span><span><i class="sw p"></i>positive</span><span><i class="sw n"></i>negative</span>`);if(pv('rings',t)>.3)k.push('<span><i class="ln"></i>rings = equipotentials</span>');if(pv('arrs',t)>.3)k.push('<span>small arrows = <b>E</b> everywhere</span>');if(pv('eA',t)>.3)k.push('<span>thin arrow = <b>E</b> at the point</span>');if(pv('fA',t)>.3)k.push('<span>thick arrow = <b>F</b> on q</span>');if(pv('en',t)>.3)k.push('<span>bars: kinetic and potential energy</span>')}
+ if(pv('capV',t)>.5){k.push('<span><i class="sw p"></i>+Q plate</span><span><i class="sw n"></i>−Q plate</span>');if(pv('fld',t)>.3)k.push('<span>arrows = <b>E</b> (denser = stronger)</span>');if(pv('eqp',t)>.3)k.push('<span><i class="ln d"></i>dashed planes = equipotentials</span>');if(pv('diel',t)>.3)k.push('<span>slab = dielectric, faint dots = bound charges</span>')}
+ const ks=k.join('');if(ks!==PL.keyS){PL.keyS=ks;$('pKey').innerHTML=ks?'<span><b>What you see:</b></span>'+ks:''}
+ const segs=$('pSegs').children;for(let i=0;i<CHS.length;i++){const a=CHS[i].t0,b=CHS[i+1]?CHS[i+1].t0:PL.dur;segs[i].firstChild.style.width=(clamp((t-a)/(b-a),0,1)*100).toFixed(1)+'%'}
+ $('pKnob').style.left=(t/PL.dur*100).toFixed(2)+'%';$('pTime').textContent=`${fmtTime(t)} / ${fmtTime(PL.dur)}`;$('pTrack').setAttribute('aria-valuenow',String(Math.round(t)));$('pTrack').setAttribute('aria-valuetext',`${fmtTime(t)}, part ${hi+1}: ${C.title}`)}
+function setPlay(on){PL.play=on;if(on){if(PL.t>=PL.dur-.05)PL.t=0;if(PL.free){PL.free=false;PL.catch=true;$('pFree').hidden=true}}
+ $('pPlay').innerHTML=on?ICON.pause:ICON.play;$('pPlay').setAttribute('aria-label',on?'Pause':'Play');$('pBig').hidden=on||(PL.t>.05&&PL.t<PL.dur-.05)||PL.free;PL.dirty=true;if(SPL)SPL.dirty=true}
+function seek(t){PL.t=clamp(t,0,PL.dur);$('pBig').hidden=true;PL.dirty=true;if(SPL)SPL.dirty=true;if(!HAS3D)plUI(PL.t)}
+$('pPlay').addEventListener('click',()=>setPlay(!PL.play));$('pBig').addEventListener('click',()=>setPlay(true));
+$('pPrev').addEventListener('click',()=>{const c=CHS[PL.ch]||CHS[0];seek(PL.t-c.t0>2||PL.ch===0?c.t0:CHS[PL.ch-1].t0)});
+$('pNext').addEventListener('click',()=>{if(CHS[PL.ch+1])seek(CHS[PL.ch+1].t0)});
+$('pChs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;seek(CHS[+b.dataset.i].t0);setPlay(true)});
+const spB=[...$('pSpd').querySelectorAll('button')];spB.forEach(b=>b.addEventListener('click',()=>{PL.speed=+b.dataset.s;press(spB,b)}));
+{const tr=$('pTrack');let dn=false;const at=e=>{const r=tr.getBoundingClientRect();seek((e.clientX-r.left)/r.width*PL.dur)};
+ tr.addEventListener('pointerdown',e=>{dn=true;try{tr.setPointerCapture(e.pointerId)}catch(_){}at(e)});tr.addEventListener('pointermove',e=>{if(dn)at(e)});tr.addEventListener('pointerup',()=>{dn=false});tr.addEventListener('pointercancel',()=>{dn=false});
+ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){seek(PL.t+5);e.preventDefault()}else if(e.key==='ArrowLeft'){seek(PL.t-5);e.preventDefault()}else if(e.key===' '){setPlay(!PL.play);e.preventDefault()}})}
+$('player').addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,.ptrack'))return;if(e.key==='k'||(e.key===' '&&e.target===$('player'))){setPlay(!PL.play);e.preventDefault()}});
+$('pTry').addEventListener('click',()=>{const c=CHS[PL.ch]||CHS[0];setPlay(false);
+ if(['EV','FE','UV','FU'].includes(c.go)){if(c.go==='UV'||c.go==='FU'){const b=document.querySelector('#hq [data-q="1"]');b&&b.click()}setLens(c.go);$('landscape').scrollIntoView({behavior:RM?'auto':'smooth'})}
+ else{$('capacitor').scrollIntoView({behavior:RM?'auto':'smooth'});if(c.go==='C')$('creset').click();else setTimeout(()=>runMove(c.go),RM?0:700)}});
+setPlay(false);plUI(0);
+if(!HAS3D){let lt=0;const lp=t=>{const dt=lt?Math.min(.05,(t-lt)/1000):0;lt=t;if(PL.play){PL.t=Math.min(PL.dur,PL.t+dt*PL.speed);if(PL.t>=PL.dur)setPlay(false);plUI(PL.t)}requestAnimationFrame(lp)};requestAnimationFrame(lp)}
+{const ioP=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!PL.auto){PL.auto=true;if(SET.motion!=='off')setPlay(true)}},{threshold:.5});ioP.observe($('stP'))}
+
+/* ---------- settings panel ---------- */
+const SOPT=[['theme','Theme',[['auto','Auto'],['light','Light'],['dark','Dark']]],['ts','Text size',[[.9,'Small'],[1,'Normal'],[1.15,'Large'],[1.3,'Larger']]],['lbl','Labels in the diagrams',[['all','All'],['key','Key only'],['off','Off']]],['motion','Animation',[['on','On'],['off','Off']]],['q3','3D quality',[['hi','Sharp'],['lo','Battery saver']]]];
+function renderSet(){$('setRows').innerHTML=SOPT.map(([k,t,o])=>`<div class="srow"><span id="sl-${k}">${t}</span><div class="seg" role="group" aria-labelledby="sl-${k}">${o.map(([v,n])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(SET[k])===String(v)}">${n}</button>`).join('')}</div></div>`).join('')}
+function refreshAll(){LEP++;applyRoot();try{localStorage.setItem('fevu-settings',JSON.stringify(SET))}catch(_){}
+ stages.forEach(S=>{S.R.setPixelRatio(pxr());S.size();S.dirty=true});upEx();upCap();upCo();upRc();lensText();}
+const setP=$('setP'),setBtn=$('setBtn');
+function openSet(on){setP.hidden=!on;setBtn.setAttribute('aria-expanded',String(on));if(on){renderSet();const f=setP.querySelector('[aria-pressed=true]');f&&f.focus()}else setBtn.focus()}
+setBtn.addEventListener('click',()=>openSet(setP.hidden));
+$('setDone').addEventListener('click',()=>openSet(false));
+$('setReset').addEventListener('click',()=>{SET={...SET_DEF};renderSet();refreshAll()});
+$('setRows').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;SET[k]=k==='ts'?+b.dataset.v:b.dataset.v;renderSet();refreshAll();const nb=setP.querySelector(`button[data-k="${k}"][data-v="${b.dataset.v}"]`);nb&&nb.focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!setP.hidden)openSet(false)});
+document.addEventListener('pointerdown',e=>{if(!setP.hidden&&!setP.contains(e.target)&&!setBtn.contains(e.target))openSet(false)});
+let dip=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('instB').hidden=false;$('instH').hidden=true});
+$('instB').addEventListener('click',async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(_){}dip=null;$('instB').hidden=true});
+if(window.FEVU_WEB&&!dip&&!matchMedia('(display-mode: standalone)').matches)$('instH').hidden=false;
+
+/* ---------- boot ---------- */
+lensText();heroVals();hero3(true);upEx();upCap();upG(true);upCo();upRc();labelStacks();
+const roG=new ResizeObserver(()=>drawGrf());roG.observe(grf);
+const roC=new ResizeObserver(()=>{if(CV){drawVx(CV);drawVq(CV)}});roC.observe(vx);roC.observe(vq);
+const roO=new ResizeObserver(()=>drawCo(coCalc()));roO.observe(cos);
+const roR=new ResizeObserver(()=>{const v=rcV();drawRc(v);drawRcc(v)});roR.observe(rcs);roR.observe(rcc);
+if(HAS3D)requestAnimationFrame(loop);
+requestAnimationFrame(rcLoop);
+/*SW*/
+}
+</script>
+</body>
+</html>
